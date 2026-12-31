@@ -8,14 +8,14 @@ Every $K_t$-minor-free graph is $(2+o(1))t$-choosable and hence $(2+o(1))t$-colo
 
 ## Main statements
 
-Write $\operatorname{had}(G)$ for the largest order of a complete minor of $G$. The first two theorems use $\operatorname{had}(G)\leqslant t$, which excludes a $K_{t+1}$ minor. The bounds hold uniformly over all finite simple graphs satisfying the hypotheses.
+Write $\mathrm{had}(G)$ for the largest order of a complete minor of $G$. The first two theorems use $\mathrm{had}(G)\leqslant t$, which excludes a $K_{t+1}$ minor. The bounds hold uniformly over all finite simple graphs satisfying the hypotheses.
 
 | Paper | Lean declaration | Result |
 | --- | --- | --- |
 | Theorem 1 | [`AHC.main`](AsymptoticHadwiger/MainTheorems.lean#L11) | $\chi(G)\leqslant\chi_\ell(G)\leqslant(2+o(1))t$ |
 | Theorem 2 | [`AHC.boundedClique`](AsymptoticHadwiger/ColouringTheorems.lean#L15) | $\chi_\ell(G)\leqslant(1+o(1))t$ when $G$ has no $K_s$ subgraph for fixed $s\geqslant 3$ |
 | Theorem 3 | [`AHC.weighted`](AsymptoticHadwiger/MainTheorems.lean#L7) | A fractional cover of total mass at most $t+o(t)$ and the corresponding weight inequality, with the prescribed clique and exclusions |
-| Theorem 4 | [`AHC.transfer`](AsymptoticHadwiger/ColouringTheorems.lean#L19) | The local weight inequality implies $\chi_\ell(G)\leqslant(\lambda+o(1))t$ for graphs of arbitrary order with $\operatorname{had}(G)\leqslant t$ |
+| Theorem 4 | [`AHC.transfer`](AsymptoticHadwiger/ColouringTheorems.lean#L19) | The local weight inequality implies $\chi_\ell(G)\leqslant(\lambda+o(1))t$ for graphs of arbitrary order with $\mathrm{had}(G)\leqslant t$ |
 
 The [formal statements](AsymptoticHadwiger/Statements.lean) give the quantifiers and the [weighted hypotheses](AsymptoticHadwiger/Weighted.lean) specify the exclusions. Theorem 1 follows from Theorems 3 and 4. Theorem 2 uses the same colouring rounds with a Ramsey argument in place of the weight inequality.
 
