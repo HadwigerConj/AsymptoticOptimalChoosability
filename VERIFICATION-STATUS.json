@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "status": "passed",
+  "source_commit": "ca97dd35ef6481dc1e71fef7c3f409d7e71bdb93",
+  "lean_toolchain": "leanprover/lean4:v4.32.1",
+  "mathlib_revision": "520045ab14e26149ee970e2e617ca04b09bde5d6",
+  "mathlib_version": "v4.32.1",
+  "source_manifest": "LEAN-SOURCE-MANIFEST.json",
+  "source_manifest_sha256": "44696befaa24d2694e1f7b0743dc1c585eefbb2738429f36bac5c8f660a03b37",
+  "lean_source_files_unchanged": true,
+  "scope": "Theorems 1–4 and Lemmas 5–30. The explicit error estimate (17.6) in Section 17 is outside the verification.",
+  "main_theorems": [
+    {
+      "number": 1,
+      "declaration": "AHC.main",
+      "file": "AsymptoticHadwiger/MainTheorems.lean",
+      "pdf_page": 5
+    },
+    {
+      "number": 2,
+      "declaration": "AHC.boundedClique",
+      "file": "AsymptoticHadwiger/ColouringTheorems.lean",
+      "pdf_page": 6
+    },
+    {
+      "number": 3,
+      "declaration": "AHC.weighted",
+      "file": "AsymptoticHadwiger/MainTheorems.lean",
+      "pdf_page": 7
+    },
+    {
+      "number": 4,
+      "declaration": "AHC.transfer",
+      "file": "AsymptoticHadwiger/ColouringTheorems.lean",
+      "pdf_page": 8
+    }
+  ],
+  "script": "bash verify.sh",
+  "exit_code": 0,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorem_declarations_including_generated": 5304,
+  "modules_replayed": 785,
+  "recorded_output": {
+    "build": {
+      "file": "verification/build.txt",
+      "sha256": "d224d9aa4d9101d77afe949475d865f03a6d352b1ea6b0e9233d8afbb003fbe6"
+    },
+    "audit": {
+      "file": "verification/audit.txt",
+      "sha256": "49e4495f929f34de1d73dfcc53f1bc9f3eb6fc16812f6a37dcd26ec4e1c966ce"
+    },
+    "replay": {
+      "file": "verification/replay.txt",
+      "sha256": "a6acfd83999265ed788ecd6ab1ad9c86e76cb73239fbfd4535f1b8d26d7d9236"
+    }
+  },
+  "combined_output_sha256": "0020b6ac81b7e42b837adf7faac6ed51caf26738ec71ab7328f192ece50b4bc6",
+  "record_note": "The build, audit and replay files are consecutive portions of one successful verification run. The identical Lean sources and build inputs were compared byte for byte when preparing this distribution.",
+  "index_check": {
+    "file": "verification/index.txt",
+    "method": "Lean #print axioms on the first declaration listed for each of the 30 numbered results. This check was run separately from verify.sh.",
+    "sha256": "8210efced5679ccbd9f4b2539f9c004314c10889f768569f74e4fcfa3f0ce418"
+  }
+}

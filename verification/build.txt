@@ -1,0 +1,9 @@
+✔ [3110/3118] Built AsymptoticHadwiger.RetainedEnds (4.8s)
+✔ [3111/3118] Built AsymptoticHadwiger.RetainedProfiles (4.2s)
+✔ [3112/3118] Built AsymptoticHadwiger.ChooseEndGroups (4.1s)
+✔ [3113/3118] Built AsymptoticHadwiger.EndLossSet (4.3s)
+✔ [3114/3118] Built AsymptoticHadwiger.ConstructEndPartition (4.5s)
+✔ [3115/3118] Built AsymptoticHadwiger.ExtremalTheorem (4.0s)
+✔ [3116/3118] Built AsymptoticHadwiger.MainTheorems (4.7s)
+✔ [3117/3118] Built AsymptoticHadwiger (3.0s)
+Build completed successfully (3118 jobs).

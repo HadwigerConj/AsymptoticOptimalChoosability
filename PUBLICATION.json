@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "repository": "https://github.com/HadwigerConj/AsymptoticOptimalChoosability",
+  "title": "Asymptotically Optimal Choosability for $K_t$-Minor-Free Graphs",
+  "authors": [
+    "Daniel Carter",
+    "Luke Postle",
+    "Sang-il Oum",
+    "David R. Wood",
+    "Youngho Yoo"
+  ],
+  "manuscript_revision_date": "2027-01-01",
+  "prepared_utc": "2026-12-31T21:52:39+00:00",
+  "source_repository_commit": "b73986f9cb58ebe1b564fc937eadb26299a22952",
+  "lean_source_commit": "ca97dd35ef6481dc1e71fef7c3f409d7e71bdb93",
+  "source_directory": "Lean",
+  "input_lean_source_manifest": "LEAN-SOURCE-MANIFEST.json",
+  "input_lean_source_manifest_sha256": "44696befaa24d2694e1f7b0743dc1c585eefbb2738429f36bac5c8f660a03b37",
+  "pdf_file": "main.pdf",
+  "pdf_pages": 64,
+  "pdf_sha256": "5fd9b2ff74eece4591177cbfabfd992bb723715a01aadd062b60b707a59204fb",
+  "manuscript_sha256": "6a30d345fbdd3764068c99af0de0eb00cf6ad5f73f104e444b875a8e08e14fe9",
+  "verification": "VERIFICATION-STATUS.json",
+  "correspondence": "MANUSCRIPT-CORRESPONDENCE.json",
+  "provenance": "PROVENANCE.json",
+  "packaging": [
+    "Built main.pdf from the publication revision using latexmk and pdfLaTeX. TeX sources are excluded.",
+    "Placed the verified Lean project at the repository root. No Lean or build input files changed.",
+    "Adapted the project README into PROOF-GUIDE.md and a new landing page. Updated the manuscript hash and PDF link in docs/RESULTS.md.",
+    "Included citation metadata, the recorded verification, file manifests and a consistency checker."
+  ]
+}

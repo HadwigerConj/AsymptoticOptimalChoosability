@@ -1,0 +1,11 @@
+name = "AsymptoticHadwiger"
+version = "0.1.0"
+defaultTargets = ["AsymptoticHadwiger"]
+
+[[lean_lib]]
+name = "AsymptoticHadwiger"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.32.1"

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this Lean formalisation."
+type: software
+title: "Asymptotically Optimal Choosability for K_t-Minor-Free Graphs (Lean formalisation)"
+authors:
+  - given-names: "Daniel"
+    family-names: "Carter"
+  - given-names: "Luke"
+    family-names: "Postle"
+  - given-names: "Sang-il"
+    family-names: "Oum"
+  - given-names: "David R."
+    family-names: "Wood"
+  - given-names: "Youngho"
+    family-names: "Yoo"
+repository-code: "https://github.com/HadwigerConj/AsymptoticOptimalChoosability"
+preferred-citation:
+  type: unpublished
+  title: "Asymptotically Optimal Choosability for K_t-Minor-Free Graphs"
+  authors:
+    - given-names: "Daniel"
+      family-names: "Carter"
+    - given-names: "Luke"
+      family-names: "Postle"
+    - given-names: "Sang-il"
+      family-names: "Oum"
+    - given-names: "David R."
+      family-names: "Wood"
+    - given-names: "Youngho"
+      family-names: "Yoo"
+  year: 2027
+  url: "https://github.com/HadwigerConj/AsymptoticOptimalChoosability/blob/main/main.pdf"

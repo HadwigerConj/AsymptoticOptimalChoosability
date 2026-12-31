@@ -1,0 +1,401 @@
+{
+  "format_version": 1,
+  "verified_source_commit": "ca97dd35ef6481dc1e71fef7c3f409d7e71bdb93",
+  "verified_manuscript_sha256": "8811bacd680aeca13f6726ae4fe88e42f9546e509728bf8ea0305bc6479d8ffa",
+  "publication_manuscript_commit": "b73986f9cb58ebe1b564fc937eadb26299a22952",
+  "publication_manuscript_sha256": "6a30d345fbdd3764068c99af0de0eb00cf6ad5f73f104e444b875a8e08e14fe9",
+  "publication_pdf": "main.pdf",
+  "publication_pdf_sha256": "5fd9b2ff74eece4591177cbfabfd992bb723715a01aadd062b60b707a59204fb",
+  "mathematical_body_unchanged": true,
+  "changes": [
+    "The publication manuscript is dated 1 January 2027 and disables the page-space reservation before Appendix B. The mathematics and the Lean sources are unchanged."
+  ],
+  "scope": "Theorems 1–4 and Lemmas 5–30. The explicit error estimate (17.6) in Section 17 is outside the verification.",
+  "result_index": "docs/RESULTS.md",
+  "results": [
+    {
+      "number": 1,
+      "kind": "theorem",
+      "label": "thm:main",
+      "pdf_page": 5,
+      "first_declaration": "AHC.main",
+      "files": [
+        "AsymptoticHadwiger/MainTheorems.lean",
+        "AsymptoticHadwiger/ColouringTheorems.lean",
+        "AsymptoticHadwiger/Basic.lean"
+      ]
+    },
+    {
+      "number": 2,
+      "kind": "theorem",
+      "label": "thm:bounded-clique",
+      "pdf_page": 6,
+      "first_declaration": "AHC.boundedClique",
+      "files": [
+        "AsymptoticHadwiger/ColouringTheorems.lean",
+        "AsymptoticHadwiger/WindowInput.lean",
+        "AsymptoticHadwiger/Sharpness.lean",
+        "AsymptoticHadwiger/Statements.lean"
+      ]
+    },
+    {
+      "number": 3,
+      "kind": "theorem",
+      "label": "thm:weighted",
+      "pdf_page": 7,
+      "first_declaration": "AHC.weighted",
+      "files": [
+        "AsymptoticHadwiger/MainTheorems.lean",
+        "AsymptoticHadwiger/ExtremalTheorem.lean",
+        "AsymptoticHadwiger/StateReduction.lean",
+        "AsymptoticHadwiger/CoverDuality.lean"
+      ]
+    },
+    {
+      "number": 4,
+      "kind": "theorem",
+      "label": "thm:transfer",
+      "pdf_page": 8,
+      "first_declaration": "AHC.transfer",
+      "files": [
+        "AsymptoticHadwiger/ColouringTheorems.lean",
+        "AsymptoticHadwiger/Weighted.lean",
+        "AsymptoticHadwiger/WindowInput.lean",
+        "AsymptoticHadwiger/WindowPreparation.lean"
+      ]
+    },
+    {
+      "number": 5,
+      "kind": "lemma",
+      "label": "lem:full-growth",
+      "pdf_page": 10,
+      "first_declaration": "AHC.State.eventual_full_growth",
+      "files": [
+        "AsymptoticHadwiger/GrowthParameters.lean",
+        "AsymptoticHadwiger/RowCover.lean"
+      ]
+    },
+    {
+      "number": 6,
+      "kind": "lemma",
+      "label": "lem:separator",
+      "pdf_page": 12,
+      "first_declaration": "AHC.State.Boundary.separator",
+      "files": [
+        "AsymptoticHadwiger/SeparatorProof.lean"
+      ]
+    },
+    {
+      "number": 7,
+      "kind": "lemma",
+      "label": "lem:sampling",
+      "pdf_page": 15,
+      "first_declaration": "AHC.State.Sample.joint_sampling",
+      "files": [
+        "AsymptoticHadwiger/SamplingRates.lean",
+        "AsymptoticHadwiger/SmallSample.lean",
+        "AsymptoticHadwiger/SamplingPieces.lean"
+      ]
+    },
+    {
+      "number": 8,
+      "kind": "lemma",
+      "label": "lem:path",
+      "pdf_page": 17,
+      "first_declaration": "AHC.Path.even_length",
+      "files": [
+        "AsymptoticHadwiger/Path.lean",
+        "AsymptoticHadwiger/PathBounds.lean",
+        "AsymptoticHadwiger/Contacts.lean",
+        "AsymptoticHadwiger/Minimal.lean",
+        "AsymptoticHadwiger/NoThree.lean"
+      ]
+    },
+    {
+      "number": 9,
+      "kind": "lemma",
+      "label": "lem:auxiliary",
+      "pdf_page": 19,
+      "first_declaration": "AHC.Path.Network.auxiliary",
+      "files": [
+        "AsymptoticHadwiger/Auxiliary.lean"
+      ]
+    },
+    {
+      "number": 10,
+      "kind": "lemma",
+      "label": "lem:interval",
+      "pdf_page": 19,
+      "first_declaration": "AHC.Path.interval",
+      "files": [
+        "AsymptoticHadwiger/Interval.lean",
+        "AsymptoticHadwiger/GraphPath.lean"
+      ]
+    },
+    {
+      "number": 11,
+      "kind": "lemma",
+      "label": "lem:components",
+      "pdf_page": 19,
+      "first_declaration": "AHC.Path.Growth.components",
+      "files": [
+        "AsymptoticHadwiger/Components.lean"
+      ]
+    },
+    {
+      "number": 12,
+      "kind": "lemma",
+      "label": "lem:repair",
+      "pdf_page": 20,
+      "first_declaration": "AHC.Path.Growth.repair",
+      "files": [
+        "AsymptoticHadwiger/Repair.lean"
+      ]
+    },
+    {
+      "number": 13,
+      "kind": "lemma",
+      "label": "lem:miss-end",
+      "pdf_page": 23,
+      "first_declaration": "AHC.State.Sample.miss_end",
+      "files": [
+        "AsymptoticHadwiger/MissEnd.lean",
+        "AsymptoticHadwiger/FullExtension.lean"
+      ]
+    },
+    {
+      "number": 14,
+      "kind": "lemma",
+      "label": "lem:few-pieces",
+      "pdf_page": 24,
+      "first_declaration": "AHC.State.Sample.few_pieces",
+      "files": [
+        "AsymptoticHadwiger/FewPieces.lean",
+        "AsymptoticHadwiger/ReachedHeavy.lean",
+        "AsymptoticHadwiger/PrescribedPieces.lean",
+        "AsymptoticHadwiger/HeavySelection.lean"
+      ]
+    },
+    {
+      "number": 15,
+      "kind": "lemma",
+      "label": "lem:two-ends",
+      "pdf_page": 25,
+      "first_declaration": "AHC.State.Sample.two_ends",
+      "files": [
+        "AsymptoticHadwiger/TwoEnds.lean",
+        "AsymptoticHadwiger/CoverOne.lean",
+        "AsymptoticHadwiger/BothCovered.lean"
+      ]
+    },
+    {
+      "number": 16,
+      "kind": "lemma",
+      "label": "lem:route",
+      "pdf_page": 27,
+      "first_declaration": "AHC.State.Sample.route",
+      "files": [
+        "AsymptoticHadwiger/Route.lean",
+        "AsymptoticHadwiger/LightPiece.lean",
+        "AsymptoticHadwiger/RouteData.lean",
+        "AsymptoticHadwiger/RouteSecond.lean",
+        "AsymptoticHadwiger/RouteFull.lean"
+      ]
+    },
+    {
+      "number": 17,
+      "kind": "lemma",
+      "label": "lem:gains",
+      "pdf_page": 30,
+      "first_declaration": "AHC.gains",
+      "files": [
+        "AsymptoticHadwiger/Gains.lean"
+      ]
+    },
+    {
+      "number": 18,
+      "kind": "lemma",
+      "label": "lem:substitutes",
+      "pdf_page": 30,
+      "first_declaration": "AHC.State.Sample.substitutes_lemma",
+      "files": [
+        "AsymptoticHadwiger/Substitutes.lean",
+        "AsymptoticHadwiger/FixedTests.lean",
+        "AsymptoticHadwiger/Designations.lean",
+        "AsymptoticHadwiger/FamilySize.lean"
+      ]
+    },
+    {
+      "number": 19,
+      "kind": "lemma",
+      "label": "lem:connections",
+      "pdf_page": 31,
+      "first_declaration": "AHC.State.Sample.connections",
+      "files": [
+        "AsymptoticHadwiger/Connections.lean",
+        "AsymptoticHadwiger/LightPath.lean",
+        "AsymptoticHadwiger/ConnectionFirst.lean",
+        "AsymptoticHadwiger/Designations.lean",
+        "AsymptoticHadwiger/Attachment.lean",
+        "AsymptoticHadwiger/ReturnSet.lean",
+        "AsymptoticHadwiger/Margin.lean",
+        "AsymptoticHadwiger/Retains.lean"
+      ]
+    },
+    {
+      "number": 20,
+      "kind": "lemma",
+      "label": "lem:two-copies",
+      "pdf_page": 34,
+      "first_declaration": "AHC.State.Sample.two_copies",
+      "files": [
+        "AsymptoticHadwiger/TwoCopies.lean",
+        "AsymptoticHadwiger/RowCopy.lean",
+        "AsymptoticHadwiger/Surviving.lean",
+        "AsymptoticHadwiger/SmallCover.lean",
+        "AsymptoticHadwiger/RowWeight.lean",
+        "AsymptoticHadwiger/RowOverlap.lean"
+      ]
+    },
+    {
+      "number": 21,
+      "kind": "lemma",
+      "label": "lem:miss-new",
+      "pdf_page": 36,
+      "first_declaration": "AHC.State.Sample.miss_new",
+      "files": [
+        "AsymptoticHadwiger/MissNew.lean",
+        "AsymptoticHadwiger/Designations.lean",
+        "AsymptoticHadwiger/MovedPath.lean",
+        "AsymptoticHadwiger/NewEnd.lean",
+        "AsymptoticHadwiger/MovedMiss.lean"
+      ]
+    },
+    {
+      "number": 22,
+      "kind": "lemma",
+      "label": "lem:few-new",
+      "pdf_page": 37,
+      "first_declaration": "AHC.State.Sample.few_new",
+      "files": [
+        "AsymptoticHadwiger/FewNew.lean",
+        "AsymptoticHadwiger/MovedPieces.lean",
+        "AsymptoticHadwiger/NewFringe.lean",
+        "AsymptoticHadwiger/SubstituteTests.lean",
+        "AsymptoticHadwiger/NewHeavy.lean",
+        "AsymptoticHadwiger/CountNew.lean"
+      ]
+    },
+    {
+      "number": 23,
+      "kind": "lemma",
+      "label": "lem:earlier",
+      "pdf_page": 40,
+      "first_declaration": "AHC.Earlier.earlier_bound",
+      "files": [
+        "AsymptoticHadwiger/EarlierBound.lean",
+        "AsymptoticHadwiger/EarlierNamed.lean",
+        "AsymptoticHadwiger/SearchOutcome.lean",
+        "AsymptoticHadwiger/FinalGroups.lean",
+        "AsymptoticHadwiger/ContractedEstimate.lean",
+        "AsymptoticHadwiger/RootOrder.lean",
+        "AsymptoticHadwiger/RootPotential.lean",
+        "AsymptoticHadwiger/RestoreWeights.lean",
+        "AsymptoticHadwiger/RestorationRecord.lean",
+        "AsymptoticHadwiger/RecordDeletion.lean",
+        "AsymptoticHadwiger/RecordDecrease.lean"
+      ]
+    },
+    {
+      "number": 24,
+      "kind": "lemma",
+      "label": "lem:local-distribution",
+      "pdf_page": 43,
+      "first_declaration": "AHC.Tokens.local_distribution",
+      "files": [
+        "AsymptoticHadwiger/LocalDistribution.lean",
+        "AsymptoticHadwiger/ContainerAlgorithm.lean",
+        "AsymptoticHadwiger/TokenFamily.lean",
+        "AsymptoticHadwiger/TokenRounding.lean",
+        "AsymptoticHadwiger/TokenProjection.lean",
+        "AsymptoticHadwiger/TokenCost.lean",
+        "AsymptoticHadwiger/ListDistribution.lean",
+        "AsymptoticHadwiger/Separation.lean"
+      ]
+    },
+    {
+      "number": 25,
+      "kind": "lemma",
+      "label": "lem:count-records",
+      "pdf_page": 44,
+      "first_declaration": "AHC.Records.count_records",
+      "files": [
+        "AsymptoticHadwiger/CountRecords.lean",
+        "AsymptoticHadwiger/RecordTuples.lean",
+        "AsymptoticHadwiger/RecordOccurrences.lean",
+        "AsymptoticHadwiger/RecordParameters.lean",
+        "AsymptoticHadwiger/RecordOverhead.lean"
+      ]
+    },
+    {
+      "number": 26,
+      "kind": "lemma",
+      "label": "lem:levels",
+      "pdf_page": 45,
+      "first_declaration": "AHC.Schedule.levels",
+      "files": [
+        "AsymptoticHadwiger/TransferScales.lean",
+        "AsymptoticHadwiger/Levels.lean",
+        "AsymptoticHadwiger/MaximumLevelMass.lean",
+        "AsymptoticHadwiger/SimultaneousLevels.lean",
+        "AsymptoticHadwiger/DegreePromotion.lean",
+        "AsymptoticHadwiger/LargePromotion.lean",
+        "AsymptoticHadwiger/RecordPromotion.lean",
+        "AsymptoticHadwiger/RetainedMinor.lean"
+      ]
+    },
+    {
+      "number": 27,
+      "kind": "lemma",
+      "label": "lem:local-partition",
+      "pdf_page": 47,
+      "first_declaration": "AHC.Local.fixed_radius",
+      "files": [
+        "AsymptoticHadwiger/LocalRegions.lean"
+      ]
+    },
+    {
+      "number": 28,
+      "kind": "lemma",
+      "label": "lem:cells",
+      "pdf_page": 48,
+      "first_declaration": "AHC.Cells.Scale.region",
+      "files": [
+        "AsymptoticHadwiger/CellRegion.lean",
+        "AsymptoticHadwiger/CellSubsets.lean",
+        "AsymptoticHadwiger/CellRegionLaw.lean",
+        "AsymptoticHadwiger/CellPartition.lean"
+      ]
+    },
+    {
+      "number": 29,
+      "kind": "lemma",
+      "label": "lem:bounded-local",
+      "pdf_page": 55,
+      "first_declaration": "AHC.bounded_local",
+      "files": [
+        "AsymptoticHadwiger/BoundedLocal.lean"
+      ]
+    },
+    {
+      "number": 30,
+      "kind": "lemma",
+      "label": "lem:rounding",
+      "pdf_page": 59,
+      "first_declaration": "AHC.Matching.rounding",
+      "files": [
+        "AsymptoticHadwiger/Rounding.lean"
+      ]
+    }
+  ]
+}
