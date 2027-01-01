@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.PriceLightest
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -14,8 +15,8 @@ variable {w : ℕ} {G cost : ℝ} {K : Set ℕ}
 
 open Filter
 
-theorem no_comparable {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem no_comparable_of_rates {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
@@ -24,8 +25,8 @@ theorem no_comparable {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε)
       (c c' : ReturnCopy p d z δ L C J G cost) {κ : ℕ → Names} {B : Names},
     Classes.Index p d z L C κ → Thick d C κ z → J ⊆ ↑B → (B.card:ℝ) ≤ z^21 →
     ((d.O \ C).card:ℝ) ≤ z^994 → c.Comparable c' → False := by
-  filter_upwards [no_candidates hd hs he,control hd hs,scale_large (2^⌈6/δ⌉₊),
-    scale_large (8/ε)] with t stop ctrl few big
+  filter_upwards [no_candidates_of_rates hd hs he rates₀,control_of_rates hd hs rates₀,rates₀.pattern,
+    rates₀.eight] with t stop ctrl few big
   intro ht p z F U d ext sz high L C J G cost c c' κ B ix th rep count thin h
   have a := ctrl ht ext sz c
   have b := ctrl ht ext sz c'
@@ -44,6 +45,18 @@ theorem no_comparable {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε)
   change z^999 * 8 ≤ z^999 * (z*ε) at g
   rw [← mul_assoc,pow] at g
   linarith only [g]
+
+theorem no_comparable {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∀ {L : ℕ → ℕ → Prop} {C : Names} {J : Set ℕ} {G cost : ℝ}
+      (c c' : ReturnCopy p d z δ L C J G cost) {κ : ℕ → Names} {B : Names},
+    Classes.Index p d z L C κ → Thick d C κ z → J ⊆ ↑B → (B.card:ℝ) ≤ z^21 →
+    ((d.O \ C).card:ℝ) ≤ z^994 → c.Comparable c' → False :=
+  no_comparable_of_rates hd hs he (WeightRates.fixed hd he)
 
 end ReturnCopy
 end

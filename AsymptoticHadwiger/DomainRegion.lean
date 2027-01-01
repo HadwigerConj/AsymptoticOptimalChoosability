@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.ShortFullSample
 import AsymptoticHadwiger.MinimumDegree
 namespace AHC.State.Sample
@@ -24,16 +25,16 @@ theorem hood_large (big : 3000 ≤ z) (thin : ((d.O \ C).card:ℝ) ≤ z^994)
     pow_le_pow_right₀ (by linarith only [big] : 1 ≤ z) (by decide : 940 ≤ 994),
     power_gap big (by decide : 994 < 999) (by norm_num : (2:ℝ) ≤ 3000)]
 
-theorem domain_region {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem domain_region_of_rates {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
     (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
     ∀ C ⊆ d.O, ((d.O \ C).card:ℝ) ≤ z^994 →
       Region d C (z^940) ∧ ∀ i ∈ d.A, z^940 ≤ ((hood d.G C i).card:ℝ) := by
-  filter_upwards [eventual_min_degree δ hd he,Boundary.separator δ hd (by linarith only [hs]) he,
-    scale_large 3000,scale_large (4/ε)] with t deg sep big size
+  filter_upwards [eventual_min_degree_of_rates δ hd he rates₀,Boundary.separator_of_rates δ hd (by linarith only [hs]) he rates₀,
+    rates₀.big,rates₀.four] with t deg sep big size
   intro ht p z F U d ext sz high C sub thin
   have one : 1 ≤ z := by linarith only [big]
   have eq : z^999 * z = (t:ℝ) := by unfold z; rw [← pow_succ,scale_pow ht]; norm_num
@@ -75,6 +76,16 @@ theorem domain_region {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε)
   unfold z
   rw [scale_pow ht]
   exact rpow_le_rpow_of_exponent_le ht.le (by norm_num)
+
+theorem domain_region {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∀ C ⊆ d.O, ((d.O \ C).card:ℝ) ≤ z^994 →
+      Region d C (z^940) ∧ ∀ i ∈ d.A, z^940 ≤ ((hood d.G C i).card:ℝ) :=
+  domain_region_of_rates hd hs he (WeightRates.fixed hd he)
 
 end
 end AHC.State.Sample

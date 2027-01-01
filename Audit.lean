@@ -364,10 +364,12 @@ run_cmd do
 #print axioms AHC.Local.bag_bound
 #print axioms AHC.Local.Good.preserve
 #print axioms AHC.Local.thin_order
+#print axioms AHC.Local.sparse_cover
 #print axioms AHC.Local.cover_condition
 #print axioms AHC.Local.local_partition
 #print axioms AHC.Local.fixed_radius
 #print axioms AHC.Local.uniform_partition
+#print axioms AHC.Local.partition_bound
 #print axioms AHC.Local.regions
 #print axioms AHC.Cells.Expands.two_thirds
 #print axioms AHC.Cells.core
@@ -768,3 +770,7 @@ run_cmd do
 #print axioms AHC.main
 #print axioms AHC.weighted
 #print axioms AHC.State.Sample.Frame.no_left
+#print axioms AHC.Quantitative.weighted_finite
+#print axioms AHC.Quantitative.finite
+#print axioms AHC.explicitError
+#print axioms AHC.explicit_colour

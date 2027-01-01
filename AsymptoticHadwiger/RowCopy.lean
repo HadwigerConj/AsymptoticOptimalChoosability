@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.RowOverlap
 namespace AHC.State.Sample
 open Finset
@@ -74,16 +75,16 @@ def conclusions :=
 
 open Filter
 
-theorem estimates (hd : 0 < δ) (hs : δ ≤ 0.01) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem estimates_of_rates (hd : 0 < δ) (hs : δ ≤ 0.01) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let y := (t:ℝ)^(0.12:ℝ)
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
     (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
     ∀ {L : ℕ → ℕ → Prop} {C T : Names} {J : Set ℕ} {v : ℕ} {g l : ℝ}
       (c : RowCopy p d y δ L C T J v g l), c.conclusions := by
-  filter_upwards [scale_large 3000,eventual_room δ hd hs,route hd hs,substitutes_lemma hd hs,
-    connections hd hs] with t big room rt subs conn
+  filter_upwards [rates₀.big,rates₀.room hd hs,route_of_rates hd hs rates₀,substitutes_lemma_of_rates hd hs rates₀,
+    connections_of_rates hd hs rates₀] with t big room rt subs conn
   intro ht p y F U d vld small L C T J v g l c
   have sz := (scale_budget hd hs ht big small).2.2.2.2.2
   have ey : y = scale t^120 := by unfold y; rw [scale_pow ht]; norm_num
@@ -119,6 +120,16 @@ theorem estimates (hd : 0 < δ) (hs : δ ≤ 0.01) :
   obtain ⟨n,k⟩ := mem_erase.mp b
   exact (mem_union.mp (s.even0 k)).elim
     (fun t => avoid x h _ (mem_erase.mpr ⟨n,t⟩)) ((none x h).2 u)
+
+theorem estimates (hd : 0 < δ) (hs : δ ≤ 0.01) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let y := (t:ℝ)^(0.12:ℝ)
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {C T : Names} {J : Set ℕ} {v : ℕ} {g l : ℝ}
+      (c : RowCopy p d y δ L C T J v g l), c.conclusions :=
+  estimates_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 end RowCopy
 end
 end AHC.State.Sample

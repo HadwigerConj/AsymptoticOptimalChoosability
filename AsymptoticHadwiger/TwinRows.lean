@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.CandidateMove
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -28,15 +29,15 @@ def Transfer :=
   c.Matches c' → ∀ v, c.candidate v → c'.candidate v → ∀ B, c.commonRow c' v B →
     ∃ w ∈ B, c.usable v w ∨ c'.usable v w
 
-theorem transfer (hd : 0 < δ) (hs : δ ≤ 1/100) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem transfer_of_rates (hd : 0 < δ) (hs : δ ≤ 1/100) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
     (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
     ∀ {L : ℕ → ℕ → Prop} {C : Names} {J : Set ℕ} {G cost : ℝ}
       (c c' : ReturnCopy p d z δ L C J G cost), c.Transfer c' := by
-  filter_upwards [two_copies hd (by linarith only [hs])] with t two
+  filter_upwards [two_copies_of_rates hd (by linarith only [hs]) rates₀] with t two
   intro ht p z F U d ext sz L C J G cost c c' match' v hv hv' B h
   have ey : (t:ℝ)^(0.12:ℝ) = z^120 := by unfold z; rw [scale_pow ht]; norm_num
   dsimp only at two
@@ -48,6 +49,16 @@ theorem transfer (hd : 0 < δ) (hs : δ ≤ 1/100) :
     exact ⟨w,m,.inl u⟩
   obtain ⟨w,m,u⟩ := c'.hit hv' h.2.1 e
   exact ⟨w,m,.inr u⟩
+
+theorem transfer (hd : 0 < δ) (hs : δ ≤ 1/100) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {C : Names} {J : Set ℕ} {G cost : ℝ}
+      (c c' : ReturnCopy p d z δ L C J G cost), c.Transfer c' :=
+  transfer_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 
 end ReturnCopy
 end

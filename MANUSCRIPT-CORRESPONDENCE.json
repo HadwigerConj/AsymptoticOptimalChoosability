@@ -1,16 +1,18 @@
 {
   "format_version": 1,
-  "verified_source_commit": "ca97dd35ef6481dc1e71fef7c3f409d7e71bdb93",
-  "verified_manuscript_sha256": "8811bacd680aeca13f6726ae4fe88e42f9546e509728bf8ea0305bc6479d8ffa",
-  "publication_manuscript_commit": "b73986f9cb58ebe1b564fc937eadb26299a22952",
-  "publication_manuscript_sha256": "6a30d345fbdd3764068c99af0de0eb00cf6ad5f73f104e444b875a8e08e14fe9",
+  "verified_source_commit": "534bbc2a1d7c931b99c456f9a096f1626c0a3719",
+  "verified_manuscript_sha256": "2b7af3f5c763b48b926f0ba90612a66521e6faf6983d82e6416957bd38bfde27",
+  "publication_manuscript_commit": "534bbc2a1d7c931b99c456f9a096f1626c0a3719",
+  "publication_manuscript_sha256": "2b7af3f5c763b48b926f0ba90612a66521e6faf6983d82e6416957bd38bfde27",
   "publication_pdf": "main.pdf",
-  "publication_pdf_sha256": "5fd9b2ff74eece4591177cbfabfd992bb723715a01aadd062b60b707a59204fb",
+  "publication_pdf_sha256": "e9f22ef992d9cf91bd0ecf877bd9f4ab1a7000730e4b3c65c3a6d56bd7ab4f9f",
   "mathematical_body_unchanged": true,
   "changes": [
-    "The publication manuscript is dated 1 January 2027 and disables the page-space reservation before Appendix B. The mathematics and the Lean sources are unchanged."
+    "The distributed PDF was compiled from the manuscript used for this verification.",
+    "Appendix C identifies the Lean proof of both inequalities in (17.6).",
+    "The cover is Lemma 27, proved in Appendix B. Lemma 28 gives the quantitative local partition. The cell, Ramsey and matching lemmas are now 29, 30 and 31."
   ],
-  "scope": "Theorems 1–4 and Lemmas 5–30. The explicit error estimate (17.6) in Section 17 is outside the verification.",
+  "scope": "Theorems 1–4, Lemmas 5–31 and equation (17.6) in Section 17.",
   "result_index": "docs/RESULTS.md",
   "results": [
     {
@@ -357,28 +359,48 @@
     {
       "number": 27,
       "kind": "lemma",
-      "label": "lem:local-partition",
+      "label": "lem:sparse-cover",
       "pdf_page": 47,
-      "first_declaration": "AHC.Local.fixed_radius",
+      "first_declaration": "AHC.Local.sparse_cover",
       "files": [
-        "AsymptoticHadwiger/LocalRegions.lean"
+        "AsymptoticHadwiger/LocalRegions.lean",
+        "AsymptoticHadwiger/LocalOrder.lean",
+        "AsymptoticHadwiger/LocalSparse.lean",
+        "AsymptoticHadwiger/LocalOverlap.lean",
+        "AsymptoticHadwiger/LocalCapture.lean",
+        "AsymptoticHadwiger/LocalLayers.lean",
+        "AsymptoticHadwiger/LocalSeparators.lean"
       ]
     },
     {
       "number": 28,
       "kind": "lemma",
-      "label": "lem:cells",
-      "pdf_page": 48,
-      "first_declaration": "AHC.Cells.Scale.region",
+      "label": "lem:local-partition",
+      "pdf_page": 47,
+      "first_declaration": "AHC.Local.partition_bound",
       "files": [
-        "AsymptoticHadwiger/CellRegion.lean",
-        "AsymptoticHadwiger/CellSubsets.lean",
-        "AsymptoticHadwiger/CellRegionLaw.lean",
-        "AsymptoticHadwiger/CellPartition.lean"
+        "AsymptoticHadwiger/LocalRegions.lean",
+        "AsymptoticHadwiger/LocalCover.lean",
+        "AsymptoticHadwiger/LocalPartition.lean",
+        "AsymptoticHadwiger/LocalSupport.lean",
+        "AsymptoticHadwiger/LocalScale.lean"
       ]
     },
     {
       "number": 29,
+      "kind": "lemma",
+      "label": "lem:cells",
+      "pdf_page": 48,
+      "first_declaration": "AHC.Schedule.cells",
+      "files": [
+        "AsymptoticHadwiger/CellPartition.lean",
+        "AsymptoticHadwiger/CellRegion.lean",
+        "AsymptoticHadwiger/CellSubsets.lean",
+        "AsymptoticHadwiger/CellRegionLaw.lean"
+      ]
+    },
+    {
+      "number": 30,
       "kind": "lemma",
       "label": "lem:bounded-local",
       "pdf_page": 55,
@@ -388,7 +410,7 @@
       ]
     },
     {
-      "number": 30,
+      "number": 31,
       "kind": "lemma",
       "label": "lem:rounding",
       "pdf_page": 59,
@@ -397,5 +419,14 @@
         "AsymptoticHadwiger/Rounding.lean"
       ]
     }
-  ]
+  ],
+  "source_tree": "b84f73f8d5d75ec2a43205b0308627f78c7e10e1",
+  "explicit_error": {
+    "label": "eq:explicit-main",
+    "equation": "17.6",
+    "pdf_page": 59,
+    "file": "AsymptoticHadwiger/ExplicitError.lean",
+    "declaration": "AHC.explicit_colour",
+    "list_declaration": "AHC.explicitError"
+  }
 }

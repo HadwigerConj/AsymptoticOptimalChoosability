@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.BaseDomain
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -35,8 +36,8 @@ theorem witness (base : BaseDomain p d z δ L C B κ)
 
 open Filter
 
-theorem choose_path {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem choose_path_of_rates {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
@@ -48,8 +49,8 @@ theorem choose_path {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
       MinimumOrder d p.q (z^120) L D P ∧
       ((D.image κ).card:ℝ) ≤ (t:ℝ)^(8*(δ^2/25)) := by
   have hδ : δ ≤ 0.01 := by linarith only [hs]
-  filter_upwards [domain_region hd hs he,Shapes.cost hd hs,eventual_room δ hd hδ,
-    scale_large 3000] with t reg cost room big
+  filter_upwards [domain_region_of_rates hd hs he rates₀,Shapes.cost_of_rates hd hs rates₀,rates₀.room hd hδ,
+    rates₀.big] with t reg cost room big
   intro ht p z F U d ext sz high L C B κ base
   obtain ⟨nr,rho,rank,un,_,u⟩ := scale_budget hd hδ ht big sz
   have space : SamplingSpace p U z := ⟨big,nr,rho,rank,un⟩
@@ -63,6 +64,20 @@ theorem choose_path {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
   obtain ⟨f,n,line⟩ := dom.first space ext test (room ht) rate hd pa s j h b mn
   exact ⟨A,D,P,f,n,dom,pa,line,mn,
     (Nat.cast_le.mpr (card_le_card (image_subset_image dc))).trans base.classes⟩
+
+theorem choose_path {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∀ {L : ℕ → ℕ → Prop} {C B : Names} {κ : ℕ → Names},
+    BaseDomain p d z δ L C B κ →
+    ∃ A D P f n, Domains p d z δ L A D B κ ∧ P ⊆ A ∧
+      FirstPath d p.q (z^120) L P f n (rounded p d) (1+δ) ∧
+      MinimumOrder d p.q (z^120) L D P ∧
+      ((D.image κ).card:ℝ) ≤ (t:ℝ)^(8*(δ^2/25)) :=
+  choose_path_of_rates hd hs he (WeightRates.fixed hd he)
 
 end BaseDomain
 end

@@ -10,23 +10,24 @@
     "Youngho Yoo"
   ],
   "manuscript_revision_date": "2027-01-01",
-  "prepared_utc": "2026-12-31T21:52:39+00:00",
-  "source_repository_commit": "b73986f9cb58ebe1b564fc937eadb26299a22952",
-  "lean_source_commit": "ca97dd35ef6481dc1e71fef7c3f409d7e71bdb93",
+  "prepared_utc": "2027-01-01T04:20:55+00:00",
+  "source_repository_commit": "534bbc2a1d7c931b99c456f9a096f1626c0a3719",
+  "lean_source_commit": "534bbc2a1d7c931b99c456f9a096f1626c0a3719",
   "source_directory": "Lean",
   "input_lean_source_manifest": "LEAN-SOURCE-MANIFEST.json",
-  "input_lean_source_manifest_sha256": "44696befaa24d2694e1f7b0743dc1c585eefbb2738429f36bac5c8f660a03b37",
+  "input_lean_source_manifest_sha256": "42a38adae83c9d8a7d7379be918b93233afa733fa9d78fcd415a47524ba402e3",
   "pdf_file": "main.pdf",
-  "pdf_pages": 64,
-  "pdf_sha256": "5fd9b2ff74eece4591177cbfabfd992bb723715a01aadd062b60b707a59204fb",
-  "manuscript_sha256": "6a30d345fbdd3764068c99af0de0eb00cf6ad5f73f104e444b875a8e08e14fe9",
+  "pdf_pages": 66,
+  "pdf_sha256": "e9f22ef992d9cf91bd0ecf877bd9f4ab1a7000730e4b3c65c3a6d56bd7ab4f9f",
+  "manuscript_sha256": "2b7af3f5c763b48b926f0ba90612a66521e6faf6983d82e6416957bd38bfde27",
   "verification": "VERIFICATION-STATUS.json",
   "correspondence": "MANUSCRIPT-CORRESPONDENCE.json",
   "provenance": "PROVENANCE.json",
   "packaging": [
     "Built main.pdf from the publication revision using latexmk and pdfLaTeX. TeX sources are excluded.",
-    "Placed the verified Lean project at the repository root. No Lean or build input files changed.",
+    "Placed the Lean project at the repository root and checked all Lean sources and build inputs against the verified project.",
     "Adapted the project README into PROOF-GUIDE.md and a new landing page. Updated the manuscript hash and PDF link in docs/RESULTS.md.",
     "Included citation metadata, the recorded verification, file manifests and a consistency checker."
-  ]
+  ],
+  "source_tree": "b84f73f8d5d75ec2a43205b0308627f78c7e10e1"
 }

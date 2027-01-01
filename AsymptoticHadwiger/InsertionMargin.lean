@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.UsablePieces
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -13,11 +14,9 @@ variable {pieces : Finset Names} {R : Names} {V : Names → Names} {g : Names �
 variable {loss : Names} {ε : ℝ}
 
 open Filter Real in
-theorem insertion_margin (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, scale t^996 ≤ ε*t/4 := by
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [lim.eventually ((tendsto_rpow_atTop
-    (by norm_num : (0:ℝ) < 0.004)).eventually_ge_atTop (4/ε)),eventually_gt_atTop (1:ℕ)]
+theorem insertion_margin_of_rates (he : 0 < ε) {δ : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, scale t^996 ≤ ε*t/4 := by
+  filter_upwards [rates₀.insert, rates₀.large]
     with t large lt
   have ht : 1 < (t:ℝ) := by exact_mod_cast lt
   have pos : 0 < (t:ℝ) := by linarith
@@ -28,6 +27,11 @@ theorem insertion_margin (he : 0 < ε) :
   rw [scale_pow ht]
   norm_num
   linarith only [m]
+
+open Filter Real in
+theorem insertion_margin (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, scale t^996 ≤ ε*t/4 :=
+  insertion_margin_of_rates he (WeightRates.fixed (show (0:ℝ) < 1 by norm_num) he)
 
 set_option maxRecDepth 4096 in
 theorem InsertionSupply.available (s : InsertionSupply d v B a)

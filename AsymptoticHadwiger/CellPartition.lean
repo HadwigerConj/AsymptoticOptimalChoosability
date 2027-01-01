@@ -58,7 +58,7 @@ open Finset Filter Real Cells Local
 noncomputable section
 variable (u : Schedule) (i : Fin u.L)
 
-/-- Lemma 28. The same logarithmic radius bounds the diameter of
+/-- Lemma 29. The same logarithmic radius bounds the diameter of
 every cell and the range of the coins determining survival. -/
 theorem cells : ∃ K : ℝ, 0 < K ∧ ∀ᶠ t : ℕ in atTop,
     ∃ r : ℕ, (r:ℝ) ≤ K * log t ∧

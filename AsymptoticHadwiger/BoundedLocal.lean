@@ -1,7 +1,7 @@
 import AsymptoticHadwiger.Blocks
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-/-! Lemma 29. The choice of block size below avoids using an asymptotic
+/-! Lemma 30. The choice of block size below avoids using an asymptotic
 chromatic-number estimate as a separate input. -/
 namespace AHC
 open Real Filter Finset
@@ -113,7 +113,7 @@ theorem bounded_local_subset {s : ℕ} (hs : 3 ≤ s) {η ξ φ c : ℝ}
         (by linarith [show e ≤ c/1000 from min_le_right _ _]))
     · positivity
 
-/-- Lemma 29, uniform in the graph, palette, vertex subset and lists. The
+/-- Lemma 30, uniform in the graph, palette, vertex subset and lists. The
 eligible set for colour j is the filter of the chosen vertices listing j. -/
 theorem bounded_local {s : ℕ} (hs : 3 ≤ s) {η ξ φ c : ℝ}
     (hη : 0 < η) (hx : 0 < ξ) (hf : 0 < φ) (hc : 0 < c)

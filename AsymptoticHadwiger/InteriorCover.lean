@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.CompareCover
 import AsymptoticHadwiger.GrowthParameters
 
@@ -27,16 +28,14 @@ theorem adjustment_gain (same : cost p.q e.E = cost p.q d.E) (cert : e.cert = d.
   linarith only [b,c,mul_le_mul_of_nonneg_left drop p.hb.le,
     mul_nonneg p.ha (Nat.cast_nonneg (α := ℝ) d.A.card)]
 
-theorem interior_rates (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem interior_rates_of_rates (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let L := (t:ℝ)^(δ^2/25)
     let z := (t:ℝ)^(-0.001:ℝ)
     p.τ ≤ p.β * ε/20 ∧
       2*(2*(t:ℝ)^(1+δ^2/100))*(L^2*z) ≤ ε*t/20 := by
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [lim.eventually ((tendsto_rpow_atTop
-    (by norm_num : (0:ℝ) < 0.000005)).eventually_ge_atTop (80/ε))] with t b
+  filter_upwards [rates₀.interior] with t b
   intro ht p L z
   have tp : 0 < (t:ℝ) := by linarith
   change 80/ε ≤ (t:ℝ)^(0.000005:ℝ) at b
@@ -57,6 +56,15 @@ theorem interior_rates (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
       rw [← rpow_add tp,← rpow_add tp,← rpow_add tp]
       exact rpow_le_rpow_of_exponent_le ht.le (by nlinarith)
     linarith only [y,c]
+
+theorem interior_rates (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let L := (t:ℝ)^(δ^2/25)
+    let z := (t:ℝ)^(-0.001:ℝ)
+    p.τ ≤ p.β * ε/20 ∧
+      2*(2*(t:ℝ)^(1+δ^2/100))*(L^2*z) ≤ ε*t/20 :=
+  interior_rates_of_rates hd hs he (WeightRates.fixed hd he)
 
 theorem Extremal.interior_cover {t : ℕ} {hd : 0 < δ} {ht : 1 < (t:ℝ)}
     (h : Extremal (paperParams δ hd t ht) F U d) (hs : δ ≤ 0.01)

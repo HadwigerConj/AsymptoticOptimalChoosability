@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.ShortConnection
 import AsymptoticHadwiger.NoNewContact
 import AsymptoticHadwiger.Substitutes
@@ -179,6 +180,34 @@ open Filter
 
 /-- The three restrictions in Lemma 19(ii), with the minimum order and
 pattern budget of the two paths in the enlarged domain. -/
+theorem connections_ii_of_rates (hd : 0 < δ) (hs : δ ≤ 0.01) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let y := (t:ℝ)^(0.12:ℝ)
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {C P W S : Names} {J : Set ℕ} {f : ℕ → ℕ}
+      {n i j u : ℕ} {I₀ I₁ I₂ : Names} {H₀ l₀ m₀ ω g : ℝ},
+    Designations p d y δ L C P W S J f n i j u I₀ I₁ I₂ H₀ l₀ m₀ ω g →
+    (∀ T ⊆ C, Sampled d p.q y T → Joined d.G T → Path.Meets L ↑d.A T → P.card ≤ T.card) →
+    S.card + 2 ≤ ⌈6/δ⌉₊ →
+    ∀ {v x : ℕ}, Substitute p d y L C S (f 0) v → rounded p d v ≤ rounded p d (f 0) →
+    Additional p d y C S x → Sampled d p.q y (insert v (insert x S)) → d.G.Adj x v →
+    (∃ l, PrivateAt L P (f 0) l ∧ (∀ t ∈ W, ¬L l t) ∧ ¬L l x) →
+    (∀ t ∈ W, ¬d.G.Adj t x) ∧ (∀ k, k ≤ n → d.G.Adj (f k) x → k ≤ 2) ∧
+    (d.G.Adj x j → d.G.Adj x (f n)) := by
+  filter_upwards [rates₀.big,rates₀.room hd hs,substitutes_lemma_of_rates hd hs rates₀]
+    with t big room prev
+  intro ht p y F U d vld small L C P W S J f n i j u I₀ I₁ I₂ H₀ l₀ m₀ ω g s
+    mn size v x member low extra sample edge h
+  obtain ⟨l,priv,off,miss⟩ := h
+  have sz := (scale_budget hd hs ht big small).2.2.2.2.2
+  have ey : y = scale t^120 := by unfold y; rw [scale_pow ht]; norm_num
+  have test : TestBounds p y (scale t) := by rw [ey]; exact test_bounds hd ht big sz
+  have all := ((prev ht vld small s).2.1 v (mem_filter.mpr ⟨member.1.inside,member⟩)).1
+  exact s.missing_neighbour test vld (room ht) mn size member all low extra sample edge
+    priv off miss
+
 theorem connections_ii (hd : 0 < δ) (hs : δ ≤ 0.01) :
     ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
@@ -194,17 +223,7 @@ theorem connections_ii (hd : 0 < δ) (hs : δ ≤ 0.01) :
     Additional p d y C S x → Sampled d p.q y (insert v (insert x S)) → d.G.Adj x v →
     (∃ l, PrivateAt L P (f 0) l ∧ (∀ t ∈ W, ¬L l t) ∧ ¬L l x) →
     (∀ t ∈ W, ¬d.G.Adj t x) ∧ (∀ k, k ≤ n → d.G.Adj (f k) x → k ≤ 2) ∧
-    (d.G.Adj x j → d.G.Adj x (f n)) := by
-  filter_upwards [scale_large 3000,eventual_room δ hd hs,substitutes_lemma hd hs]
-    with t big room prev
-  intro ht p y F U d vld small L C P W S J f n i j u I₀ I₁ I₂ H₀ l₀ m₀ ω g s
-    mn size v x member low extra sample edge h
-  obtain ⟨l,priv,off,miss⟩ := h
-  have sz := (scale_budget hd hs ht big small).2.2.2.2.2
-  have ey : y = scale t^120 := by unfold y; rw [scale_pow ht]; norm_num
-  have test : TestBounds p y (scale t) := by rw [ey]; exact test_bounds hd ht big sz
-  have all := ((prev ht vld small s).2.1 v (mem_filter.mpr ⟨member.1.inside,member⟩)).1
-  exact s.missing_neighbour test vld (room ht) mn size member all low extra sample edge
-    priv off miss
+    (d.G.Adj x j → d.G.Adj x (f n)) :=
+  connections_ii_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 end
 end AHC.State.Sample

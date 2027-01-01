@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.SurvivingNeighbour
 import AsymptoticHadwiger.ProfileRules
 namespace AHC.State.Sample
@@ -19,6 +20,20 @@ def InsertionSupply (d : Data) (v : ℕ) (B : Names) (a : ℝ) :=
   ∀ i ∈ d.A, d.G.Adj v i → a ≤ (commonOutside d v i B).card
 
 open Filter in
+theorem eventual_supply_of_rates (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+      (1+ε/2)*t < value p d → ∀ {y : ℝ} {L : ℕ → ℕ → Prop} {C B : Names} {v : ℕ},
+      ProfileRules p d y C L → v ∈ C → B ⊆ d.O →
+      ((profile d L v).card:ℝ) + B.card / p.L ≤ t + ε*t/8 →
+      InsertionSupply d v B (ε*t/4) := by
+  filter_upwards [eventual_common_of_rates hd hs he rates₀] with t h
+  intro ht p F U d e high y L C B v prof m sub bound i lab adj
+  exact h ht e high (prof.sub m) lab adj
+    (fun l active a => mem_filter.mpr ⟨active,prof.sees v m l active a⟩) sub bound
+
+open Filter in
 theorem eventual_supply (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
     ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
@@ -26,11 +41,8 @@ theorem eventual_supply (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
       (1+ε/2)*t < value p d → ∀ {y : ℝ} {L : ℕ → ℕ → Prop} {C B : Names} {v : ℕ},
       ProfileRules p d y C L → v ∈ C → B ⊆ d.O →
       ((profile d L v).card:ℝ) + B.card / p.L ≤ t + ε*t/8 →
-      InsertionSupply d v B (ε*t/4) := by
-  filter_upwards [eventual_common hd hs he] with t h
-  intro ht p F U d e high y L C B v prof m sub bound i lab adj
-  exact h ht e high (prof.sub m) lab adj
-    (fun l active a => mem_filter.mpr ⟨active,prof.sees v m l active a⟩) sub bound
+      InsertionSupply d v B (ε*t/4) :=
+  eventual_supply_of_rates hd hs he (WeightRates.fixed hd he)
 
 def CanInsert (p : Params) (d : Data) (z : ℝ) (v : ℕ)
     (B N loss : Names) (pieces : Finset Names) : Prop :=

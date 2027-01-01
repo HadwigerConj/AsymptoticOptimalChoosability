@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.ClassDomain
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -12,8 +13,8 @@ variable {p : Params} {F : SimpleGraph ℕ} {U : Names} {d : Data}
 open Filter
 variable {κ : ℕ → Names} {D : Names}
 
-theorem Domains.exclude {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem Domains.exclude_of_rates {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
@@ -21,8 +22,8 @@ theorem Domains.exclude {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < �
     ∀ {L : ℕ → ℕ → Prop} {C D B : Names} {κ : ℕ → Names} {G cost : ℝ},
     Domains p d z δ L C D B κ → ∀ c : ReturnCopy p d z δ L C ↑B G cost,
     MinimumOrder d p.q (z^120) L D c.P → False := by
-  filter_upwards [ReturnCopy.no_comparable hd hs he,ReturnCopy.control hd hs,
-    scale_large (2^⌈6/δ⌉₊),scale_large 1] with t stop ctrl few one
+  filter_upwards [ReturnCopy.no_comparable_of_rates hd hs he rates₀,ReturnCopy.control_of_rates hd hs rates₀,
+    rates₀.pattern,rates₀.one] with t stop ctrl few one
   intro ht p z F U d ext sz high L C D B κ G cost h c mn
   have wide : c.Wider D := ⟨h.rules,h.pat,h.safe,mn,h.ix.mates h.large one⟩
   obtain ⟨b,b',j⟩ := c.second_copy wide h.sub h.ix h.large h.many few (ctrl ht ext sz)
@@ -32,6 +33,17 @@ theorem Domains.exclude {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < �
   have tiny := thin.trans (power_gap space.large (by decide : 993 < 994)
     (by norm_num : (2:ℝ) ≤ 3000))
   exact stop ht ext sz high b b' h.ix h.large Set.Subset.rfl h.count tiny j
+
+theorem Domains.exclude {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∀ {L : ℕ → ℕ → Prop} {C D B : Names} {κ : ℕ → Names} {G cost : ℝ},
+    Domains p d z δ L C D B κ → ∀ c : ReturnCopy p d z δ L C ↑B G cost,
+    MinimumOrder d p.q (z^120) L D c.P → False :=
+  Domains.exclude_of_rates hd hs he (WeightRates.fixed hd he)
 
 theorem Domains.path (h : Domains p d z δ L C D B κ)
     (rate : p.L - 1 = 1 + δ) (hd : 0 < δ) (hs : δ ≤ 1/100)

@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.FixedTests
 namespace AHC.State.Sample
 open Finset
@@ -30,8 +31,8 @@ open Filter
 
 /-- Lemma 18. Section 8 supplies the configuration and both gains.
 The scale z = t^(1/1000) keeps the exponents integral in the conclusion. -/
-theorem substitutes_lemma (hd : 0 < δ) (hs : δ ≤ 0.01) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem substitutes_lemma_of_rates (hd : 0 < δ) (hs : δ ≤ 0.01) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let y := (t:ℝ)^(0.12:ℝ)
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
@@ -40,7 +41,7 @@ theorem substitutes_lemma (hd : 0 < δ) (hs : δ ≤ 0.01) :
       {n i j u : ℕ} {I₀ I₁ I₂ : Names} {H₀ l₀ m₀ ω g : ℝ},
     Designations p d y δ L C P W S J f n i j u I₀ I₁ I₂ H₀ l₀ m₀ ω g →
     SubstituteConclusions U p d y (scale t) L C P W S f n g := by
-  filter_upwards [scale_large 3000,scale_large (2^⌈6/δ⌉₊),eventual_room δ hd hs,route hd hs]
+  filter_upwards [rates₀.big,rates₀.pattern,rates₀.room hd hs,route_of_rates hd hs rates₀]
     with t big many room rt
   intro ht p y F U d vld small L C P W S J f n i j u I₀ I₁ I₂ H₀ l₀ m₀ ω g s
   obtain ⟨nr,rho,rank,un,_,sz⟩ := scale_budget hd hs ht big small
@@ -92,5 +93,17 @@ theorem substitutes_lemma (hd : 0 < δ) (hs : δ ≤ 0.01) :
   intro K m
   have b : ((S.card+1:ℕ):ℝ) < 2^(S.card+1) := by exact_mod_cast Nat.lt_two_pow_self (n:=S.card+1)
   exact (Nat.cast_le.mpr (s.fixed_tests test vld K m).2.2).trans (b.le.trans mass)
+
+theorem substitutes_lemma (hd : 0 < δ) (hs : δ ≤ 0.01) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let y := (t:ℝ)^(0.12:ℝ)
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {C P W S : Names} {J : Set ℕ} {f : ℕ → ℕ}
+      {n i j u : ℕ} {I₀ I₁ I₂ : Names} {H₀ l₀ m₀ ω g : ℝ},
+    Designations p d y δ L C P W S J f n i j u I₀ I₁ I₂ H₀ l₀ m₀ ω g →
+    SubstituteConclusions U p d y (scale t) L C P W S f n g :=
+  substitutes_lemma_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 end
 end AHC.State.Sample

@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.ConflictDemand
 
 namespace AHC.State
@@ -41,14 +42,12 @@ theorem Extremal.vertex_loss (h : Extremal (paperParams δ hd t ht) F U d)
   rw [mul_mul_mul_comm,← rpow_add tp]
   norm_num
 
-theorem eventual_min_degree (δ : ℝ) (hd : 0 < δ) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem eventual_min_degree_of_rates (δ : ℝ) (hd : 0 < δ) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     ∀ (F : SimpleGraph ℕ) (U : Names) (d : Data), Extremal p F U d →
       (1+ε/2)*t < value p d → ∀ x ∈ d.O, ε*t/4 ≤ (neighbours d x).card := by
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [lim.eventually ((tendsto_rpow_atTop
-    (by norm_num : (0:ℝ) < 0.0001)).eventually_ge_atTop (24/ε))] with t large
+  filter_upwards [rates₀.degree] with t large
   intro ht p F U d h high x hx
   have tp : 0 < (t:ℝ) := by linarith
   change 24/ε ≤ (t:ℝ)^(0.0001:ℝ) at large
@@ -64,6 +63,13 @@ theorem eventual_min_degree (δ : ℝ) (hd : 0 < δ) (he : 0 < ε) :
     1 + (neighbours d x).card + (t:ℝ) + (incident d x).card at m
   linarith only [high,m,z,e,small,one_le_rpow ht.le (by norm_num : (0:ℝ) ≤ 0.9999),
     rpow_le_rpow_of_exponent_le ht.le (by norm_num : (0.03521:ℝ) ≤ 0.9999)]
+
+theorem eventual_min_degree (δ : ℝ) (hd : 0 < δ) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    ∀ (F : SimpleGraph ℕ) (U : Names) (d : Data), Extremal p F U d →
+      (1+ε/2)*t < value p d → ∀ x ∈ d.O, ε*t/4 ≤ (neighbours d x).card :=
+  eventual_min_degree_of_rates δ hd he (WeightRates.fixed hd he)
 
 end
 end AHC.State

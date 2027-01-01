@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.RowCopy
 namespace AHC.State.Sample
 open Finset
@@ -91,6 +92,29 @@ end RowCopy
 /-- Lemma 20. The order and gain estimates, row projection and copy
 properties are the data fixed before the lemma. The error in the row
 mass can be as large as δ/8 times the original last weight. -/
+theorem two_copies_of_rates (hd : 0 < δ) (hs : δ ≤ 0.01) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let y := (t:ℝ)^(0.12:ℝ)
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {C T : Names} {J : Set ℕ} {v : ℕ} {g l : ℝ}
+      (c c' : RowCopy p d y δ L C T J v g l),
+    misses d c.S ∪ J ⊆ c.labels → misses d c.S ⊆ c'.labels →
+    (∀ i, PrivateAt L c.S (c.f 0) i → PrivateAt L c'.S (c'.f 0) i) →
+    (∀ t ∈ c'.S, t ∉ exceptions d p.q y c.S) →
+    rounded p d v - δ * rounded p d (c.f c.n) / 8 ≤ (∑ t ∈ T, rounded p d t) →
+    c.result c' := by
+  filter_upwards [rates₀.big,rates₀.room hd hs,RowCopy.estimates_of_rates hd hs rates₀]
+    with t big room prev
+  intro ht p y F U d vld small L C T J v g l c c' label kept same safe mass
+  have sz := (scale_budget hd hs ht big small).2.2.2.2.2
+  have ey : y = scale t^120 := by unfold y; rw [scale_pow ht]; norm_num
+  have test : TestBounds p y (scale t) := by rw [ey]; exact test_bounds hd ht big sz
+  have one := prev ht vld small c
+  exact c.combine c' test vld (room ht) one (prev ht vld small c') label kept same safe
+    (c.insertion_mass hd hs one mass)
+
 theorem two_copies (hd : 0 < δ) (hs : δ ≤ 0.01) :
     ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
@@ -103,15 +127,7 @@ theorem two_copies (hd : 0 < δ) (hs : δ ≤ 0.01) :
     (∀ i, PrivateAt L c.S (c.f 0) i → PrivateAt L c'.S (c'.f 0) i) →
     (∀ t ∈ c'.S, t ∉ exceptions d p.q y c.S) →
     rounded p d v - δ * rounded p d (c.f c.n) / 8 ≤ (∑ t ∈ T, rounded p d t) →
-    c.result c' := by
-  filter_upwards [scale_large 3000,eventual_room δ hd hs,RowCopy.estimates hd hs]
-    with t big room prev
-  intro ht p y F U d vld small L C T J v g l c c' label kept same safe mass
-  have sz := (scale_budget hd hs ht big small).2.2.2.2.2
-  have ey : y = scale t^120 := by unfold y; rw [scale_pow ht]; norm_num
-  have test : TestBounds p y (scale t) := by rw [ey]; exact test_bounds hd ht big sz
-  have one := prev ht vld small c
-  exact c.combine c' test vld (room ht) one (prev ht vld small c') label kept same safe
-    (c.insertion_mass hd hs one mass)
+    c.result c' :=
+  two_copies_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 end
 end AHC.State.Sample

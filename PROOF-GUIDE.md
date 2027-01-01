@@ -4,7 +4,7 @@
 
 Daniel Carter, Luke Postle, Sang-il Oum, David R. Wood and Youngho Yoo
 
-**Theorems 1–4 and Lemmas 5–30 are proved.** The [result index](docs/RESULTS.md) maps all 30 numbered statements to Lean declarations. The separate explicit error estimate in Section 17 is outside this verification.
+**Lean verifies Theorems 1–4, Lemmas 5–31 and the explicit bound (17.6).** The [result index](docs/RESULTS.md) maps all 31 numbered statements to Lean declarations.
 
 [Build and verify the project](README.md#build-and-verify)
 
@@ -19,15 +19,17 @@ example : AHC.Goals.main := AHC.main
 example : AHC.Goals.boundedClique := AHC.boundedClique
 example : AHC.Goals.weighted := AHC.weighted
 example : AHC.Goals.transfer := AHC.transfer
+example : AHC.Goals.explicitError := AHC.explicitError
 
 #print axioms AHC.main
 #print axioms AHC.boundedClique
 #print axioms AHC.weighted
 #print axioms AHC.transfer
+#print axioms AHC.explicit_colour
 ```
 
 <details>
-<summary>Theorems 1 and 2 as printed in Appendix B</summary>
+<summary>Theorems 1 and 2 as printed in Appendix C</summary>
 
 Copy this block into a separate Lean file. The last line of each theorem supplies its proof from the project.
 
@@ -55,7 +57,7 @@ theorem theorem2 :
 
 ## How the formal proofs fit together
 
-[Theorem 1](AsymptoticHadwiger/MainTheorems.lean) follows by applying Theorem 4 to the covering assertion of Theorem 3. [Theorems 2 and 4](AsymptoticHadwiger/ColouringTheorems.lean) use the same schedule and colouring rounds. They differ in how they choose an independent set for each colour within each cell. Theorem 2 uses the Ramsey argument in Lemma 29. Theorem 4 uses the weighted hypothesis in its statement.
+[Theorem 1](AsymptoticHadwiger/MainTheorems.lean) follows by applying Theorem 4 to the covering assertion of Theorem 3. [Theorems 2 and 4](AsymptoticHadwiger/ColouringTheorems.lean) use the same schedule and colouring rounds. They differ in how they choose an independent set for each colour within each cell. Theorem 2 uses the Ramsey argument in Lemma 30. Theorem 4 uses the weighted hypothesis in its statement.
 
 ### The weighted theorem
 
@@ -63,25 +65,52 @@ theorem theorem2 :
 
 The proof constructs the classes and representative labels of Section 4 and the two domains of Section 6. Among the minimum paths in the smaller domain, it [chooses one of least total weight](AsymptoticHadwiger/MinimumFrame.lean). Replacing an end within its class preserves the weight and profile. The choice of the ends and the partition outside the closed neighbourhood of the odd positions give the [missed label in Lemma 13](AsymptoticHadwiger/ChooseFreeEnd.lean). The [row tests](AsymptoticHadwiger/TestEndPairs.lean) for the retained families give [inequality (6.2)](AsymptoticHadwiger/DemandAtEnd.lean).
 
-If every usable piece satisfied (8.1), the ordering argument of Section 11 would give a contradiction. Hence some usable piece violates (8.1). The proof constructs the return path $Q$ and derives the [gain estimates](AsymptoticHadwiger/PairTests.lean) of Section 8 without normalising the weights. It [chooses the lightest substitutes](AsymptoticHadwiger/ChooseLightest.lean) for (9.1), constructs the surviving rows and partitions the domain for the new path. The [second copy](AsymptoticHadwiger/SecondReplica.lean) in $\mathcal D^+$ gives the [contradiction in Section 10](AsymptoticHadwiger/ExcludePrepared.lean).
+If every usable piece satisfied (8.1), the ordering argument of Section 11 would give a contradiction. Hence some usable piece violates (8.1). The proof constructs the return path $Q$ and derives the [gain estimates](AsymptoticHadwiger/PairTests.lean) of Section 8 on the original scale of the rounded weights. In Sections 6–11 the paper divides the rounded weights by the weight of the chosen end. The [six inequalities of Lemma 17](AsymptoticHadwiger/Gains.lean) hold in Lean for every $\delta>0$ under the other hypotheses. The paper assumes $\delta\leqslant 1/100$ throughout this argument.
+
+The Lean proof [chooses the lightest substitutes](AsymptoticHadwiger/ChooseLightest.lean) for (9.1), constructs the surviving rows and partitions the domain for the new path. The [second copy](AsymptoticHadwiger/SecondReplica.lean) in $\mathcal D^+$ gives the [contradiction in Section 10](AsymptoticHadwiger/ExcludePrepared.lean).
 
 ### Local distributions and levels
 
-The [proof of Lemma 23](AsymptoticHadwiger/EarlierBound.lean) chooses the root order deterministically. It controls the [fourth moments of neighbourhood counts](AsymptoticHadwiger/RootPotential.lean) to obtain (12.5). For [Lemma 24](AsymptoticHadwiger/LocalDistribution.lean), the [container algorithm](AsymptoticHadwiger/ContainerAlgorithm.lean) adapts [Campos and Samotij, Section 3](https://doi.org/10.1007/s00493-026-00214-1) to handle all edge sizes together.
+For Lemma 23, the paper chooses a random order of the roots and uses Hoeffding’s inequality for sampling without replacement. Lean [chooses the next root deterministically](AsymptoticHadwiger/RootOrder.lean). A [fourth-moment estimate](AsymptoticHadwiger/RootPotential.lean) controls deviations in the numbers of remaining neighbours. An [averaging argument](AsymptoticHadwiger/RootSearch.lean) balances these deviations against the weight collected in (12.5).
 
-For Lemma 26, a degree bound of order $t\log t$ suffices, as in [Mader’s theorem](https://doi.org/10.1007/BF01350657). An [adaptation of the contraction argument](AsymptoticHadwiger/BipartiteExcess.lean) of [Norin and Postle, Theorem 3.2](https://doi.org/10.1016/j.jctb.2021.02.001) gives both this bound and the promotion estimate for connected sets with more than $(1+\xi)t$ neighbours. The [proof of Lemma 25](AsymptoticHadwiger/CountRecords.lean) allows up to $C't\log t$ later neighbours per vertex.
+For [Lemma 24](AsymptoticHadwiger/LocalDistribution.lean), the paper applies the container theorem separately to each edge size and intersects the resulting containers. The Lean [container algorithm](AsymptoticHadwiger/ContainerAlgorithm.lean) adapts [Campos and Samotij, Section 3](https://doi.org/10.1007/s00493-026-00214-1) to handle all edge sizes at once.
+
+The paper uses the $O(t\sqrt{\log t})$ average degree bound of Kostochka and Thomason. For Lemmas 25 and 26, the construction of cells in Lemma 29 and the final greedy step, Lean only needs a bound of order $t\log t$, as in [Mader’s theorem](https://doi.org/10.1007/BF01350657). An [adaptation of the contraction argument](AsymptoticHadwiger/BipartiteExcess.lean) of [Norin and Postle, Theorem 3.2](https://doi.org/10.1016/j.jctb.2021.02.001) gives both this bound and the estimate for connected sets with more than $(1+\xi)t$ neighbours. The [proof of Lemma 25](AsymptoticHadwiger/CountRecords.lean) allows up to $C't\log t$ later neighbours per vertex.
 
 ### Local partitions
 
-The [proof of Lemma 27](AsymptoticHadwiger/LocalRegions.lean) gives a common threshold for $1\leqslant R_0\leqslant t$, covering both applications. It constructs a [connected chordal partition](AsymptoticHadwiger/LocalOrder.lean) using shortest paths, following [van den Heuvel, Ossona de Mendez, Quiroz, Rabinovich and Siebertz, Lemmas 3.2 and 4.1](https://doi.org/10.1016/j.ejc.2017.06.019). An adaptation of the separator argument of [Conroy and Filtser, Section 4](https://arxiv.org/abs/2504.00278) gives a [cover](AsymptoticHadwiger/LocalSparse.lean) in which every ball of radius $s$ lies in a set of weak diameter at most $8s$. Each vertex belongs to at most $(t+2)(4s+1)(t+1)^2(8s+1)$ sets.
+[Lemma 27](AsymptoticHadwiger/LocalRegions.lean) constructs the cover proved in Appendix B. The [connected chordal partition](AsymptoticHadwiger/LocalOrder.lean) follows van den Heuvel, Ossona de Mendez, Quiroz, Rabinovich and Siebertz [Lemmas 3.2 and 4.1](https://doi.org/10.1016/j.ejc.2017.06.019). An adaptation of the separator argument of [Conroy and Filtser, Section 4](https://arxiv.org/abs/2504.00278) gives a [cover](AsymptoticHadwiger/LocalSparse.lean) in which every ball of radius $s$ lies in a set of weak diameter at most $8s$. Each vertex belongs to at most $(t+2)(4s+1)(t+1)^2(8s+1)$ sets.
 
-For $s=2nR_0$ with $n=O_\zeta(\log t)$, trim each set at distances $2R_0,4R_0,\ldots,2nR_0$. The trim at distance $a$ consists of the vertices whose entire $a$-ball lies in the original set. In each of a fixed number of rounds, [toss independent coins](AsymptoticHadwiger/LocalPartition.lean) for the trimmed sets, with probabilities increasing geometrically with the trimming distance. For each vertex, consider the first round in which a set within distance $2R_0$ receives heads. The vertex survives if exactly one such set receives heads in that round and the set contains the vertex. A vertex with no such round is discarded.
+[Lemma 28](AsymptoticHadwiger/LocalRegions.lean) trims these sets at distances $2R_0,4R_0,\ldots,2nR_0$, where $s=2nR_0$. The [weights of the trimmed sets](AsymptoticHadwiger/LocalCover.lean) increase geometrically with the trimming distance. In each round, [independent coin tosses](AsymptoticHadwiger/LocalPartition.lean) select sets with probabilities proportional to their weights. For each vertex, consider the first round in which a selected set meets its ball of radius $2R_0$. The vertex survives if exactly one such set is selected in that round and the set contains the vertex. A vertex with no such round is discarded. The declaration `Local.partition_bound` gives the common bound $5100R_0(\log t)/\zeta$ for the weak diameter and the radius needed to determine each part.
 
 ### Scheduling and rounding
 
-[Lemma 28](AsymptoticHadwiger/CellPartition.lean) uses an independent family of coins for each possible region to sample the cells. In Section 14, [$t$ prepared partial partitions](AsymptoticHadwiger/WindowPreparation.lean) suffice for each window. The project proves [Chernoff’s inequality](https://doi.org/10.1214/aoms/1177729330) for [sums of independent indicators](AsymptoticHadwiger/CoinChernoff.lean) and the [symmetric local lemma](AsymptoticHadwiger/CoinLocalLemma.lean) of [Erdős and Lovász](https://www.renyi.hu/~p_erdos/1975-34.pdf).
+[Lemma 29](AsymptoticHadwiger/CellPartition.lean) uses a finite family of independent coins for each possible region. The paper uses one independent uniform random variable per region. In Section 14, [$t$ prepared partial partitions](AsymptoticHadwiger/WindowPreparation.lean) suffice for each window. The project proves [Chernoff’s inequality](https://doi.org/10.1214/aoms/1177729330) for [sums of independent indicators](AsymptoticHadwiger/CoinChernoff.lean) and the [symmetric local lemma](AsymptoticHadwiger/CoinLocalLemma.lean) of [Erdős and Lovász](https://www.renyi.hu/~p_erdos/1975-34.pdf).
 
-In Section 15, an [exponential moment bound](AsymptoticHadwiger/CoinMissed.lean) controls the weight left uncoloured in each tested set. The [local lemma](AsymptoticHadwiger/RoundSimultaneous.lean) gives the weight and list size bounds simultaneously in each round. For Theorem 2, the [proof of Lemma 29](AsymptoticHadwiger/BoundedLocal.lean) needs the size bound only on the selected vertices.
+In Section 15, an [exponential moment bound](AsymptoticHadwiger/CoinMissed.lean) controls the weight left uncoloured in each tested set. The [local lemma](AsymptoticHadwiger/RoundSimultaneous.lean) gives the weight and list size bounds simultaneously in each round.
+In Lemma 30 both proofs remove independent sets using the Ramsey bound. The paper chooses a block uniformly and retains each eligible vertex with a suitable probability. Lean assigns mass to [nested subsets of each block](AsymptoticHadwiger/Distribution.lean) by subtracting the smallest remaining marginal at each step. The [bound on the number of vertices](AsymptoticHadwiger/BoundedLocal.lean) is needed only on the selected subset.
+
+### The explicit error bound
+
+The [proof of (17.6)](AsymptoticHadwiger/ExplicitError.lean) uses $x=1/s$. For every sufficiently large $x$, the [weighted estimate (17.1)](AsymptoticHadwiger/ErrorWeighted.lean) holds whenever $t\geqslant E_3(x^{1000})$. The [numerical hypotheses](AsymptoticHadwiger/WeightRates.lean) of the extremal argument can be checked at a single value of $t$. This gives a common threshold for all surpluses $\kappa\geqslant x^{-10}$.
+
+In the transfer, put $H=E_3(x^{1000})$. If $t\geqslant E_6(x^{1000})$, then $H^{1000000}\leqslant\log\log t$. Lean [bounds the parameters and their reciprocals](AsymptoticHadwiger/ErrorSize.lean) by powers of $H$. The resulting [estimates](AsymptoticHadwiger/ErrorBudget.lean) apply simultaneously to the [levels](AsymptoticHadwiger/ErrorLevels.lean), [local distributions](AsymptoticHadwiger/ErrorSupply.lean) and [colouring rounds](AsymptoticHadwiger/ErrorRounding.lean). The [choice of $x$](AsymptoticHadwiger/ErrorTower.lean) makes $E_6(x^{1000})=t$ and gives the error term in (17.6).
+
+The following check spells out all six logarithms in the statement.
+
+```lean
+import AsymptoticHadwiger
+open AHC Filter Real
+
+example : Goals.explicitError := AHC.explicitError
+
+example : ∀ᶠ t : ℕ in atTop,
+    ∀ (V : Type) [Fintype V] (G : SimpleGraph V), HadAtMost G t →
+      G.chromaticNumber ≤ listChromatic G ∧
+      (listChromatic G : ℝ) ≤ (2 + 2 /
+        (log (log (log (log (log (log (t : ℝ)))))))^((1:ℝ)/1000))*t :=
+  AHC.explicit_colour
+```
 
 ## Additional proved results
 
@@ -120,6 +149,8 @@ import AsymptoticHadwiger
 #check AHC.Path.Network.interval_in_graph
 #check AHC.Path.Growth.components
 #check AHC.Path.Growth.repair
+#check AHC.Local.sparse_cover
+#check AHC.Local.partition_bound
 #check AHC.Local.fixed_radius
 #check AHC.Local.uniform_partition
 #check AHC.Schedule.cells

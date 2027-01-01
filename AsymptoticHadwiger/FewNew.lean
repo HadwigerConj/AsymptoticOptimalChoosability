@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.NewCount
 import AsymptoticHadwiger.SeparatorProof
 namespace AHC.State.Sample
@@ -32,8 +33,8 @@ open Filter
 /-- Lemma 22. N contains the fixed vertices of the old and moved
 configurations. The size, weight and mate bounds precede the lemma.
 No lower bound on weights in the pieces is assumed. -/
-theorem few_new {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem few_new_of_rates {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let y := (t:ℝ)^(0.12:ℝ)
     let a := (t:ℝ)^(0.945:ℝ)
@@ -57,8 +58,8 @@ theorem few_new {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
     (∀ B ∈ pieces, ∀ l ∈ d.A, (contact L B l).Nonempty → a ≤ (contact L B l).card) →
     (∀ B ∈ pieces, ∀ x ∈ B, a ≤ ((B.filter fun u => rounded p d u = rounded p d x).card:ℝ)) →
     (reachedNew d.G L P W (f 0) v pieces a).card < ⌈19/δ^2⌉₊ := by
-  filter_upwards [scale_large 3000,scale_large (2^(⌈6/δ⌉₊+2)),eventual_room δ hd hs,
-    Boundary.separator δ hd hs he,route hd hs,connections hd hs] with t big many room sep rt conn
+  filter_upwards [rates₀.big,rates₀.twoMore,rates₀.room hd hs,
+    Boundary.separator_of_rates δ hd hs he rates₀,route_of_rates hd hs rates₀,connections_of_rates hd hs rates₀] with t big many room sep rt conn
   intro ht p y a F U d vld small valueHigh L C P W S N loss J' f n i j u v I₀ I₁ I₂ H₀ l₀ m₀ ω g
     pieces s mn size col member lighter order large high mates part keep total init base len number
     reg freq thick
@@ -103,5 +104,32 @@ theorem few_new {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
   exact s.new_count space test vld (room ht) hs (sep ht F U d small vld valueHigh).1 pt
     member large high (fun x h => (info x h).heavy) useConn part keep init base few fees pairs
     (info v member) lighter order cap ((Nat.cast_le.mpr number).trans ln) reg freq thick
+
+theorem few_new {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let y := (t:ℝ)^(0.12:ℝ)
+    let a := (t:ℝ)^(0.945:ℝ)
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∀ {L : ℕ → ℕ → Prop} {C P W S N loss : Names} {J' : Set ℕ} {f : ℕ → ℕ}
+      {n i j u v : ℕ} {I₀ I₁ I₂ : Names} {H₀ l₀ m₀ ω g : ℝ} {pieces : Finset Names},
+    Designations p d y δ L C P W S J' f n i j u I₀ I₁ I₂ H₀ l₀ m₀ ω g →
+    (∀ T ⊆ C, Sampled d p.q y T → Joined d.G T → Path.Meets L ↑d.A T → P.card ≤ T.card) →
+    S.card + 2 ≤ ⌈6/δ⌉₊ → (∃ c, Proper d.G (insert (f n) W) c) →
+    Substitute p d y L C S (f 0) v → rounded p d v ≤ rounded p d (f 0) →
+    rounded p d (f 0) ≤ rounded p d (f n) → rounded p d (f n)/2 < rounded p d v →
+    (∀ t ∈ S.erase (f 0), δ*rounded p d (f n) ≤ rounded p d t) →
+    (∀ x, Additional p d y C S x → Sampled d p.q y (insert v (insert x S)) →
+      ∃ u₁ u₂, EndMates p d y L C P (f 0) (f n) x u₁ u₂) →
+    MovedPieces p d y L C S N loss (f 0) pieces →
+    f 1 ∉ loss → (loss.card:ℝ) ≤ (t:ℝ)^(0.995:ℝ) →
+    Sampled d p.q y N → insert v S ⊆ N → N.card ≤ S.card+2 →
+    pieces.card ≤ ⌈1/p.β⌉₊ →
+    (∀ B ∈ pieces, Region d B a) →
+    (∀ B ∈ pieces, ∀ l ∈ d.A, (contact L B l).Nonempty → a ≤ (contact L B l).card) →
+    (∀ B ∈ pieces, ∀ x ∈ B, a ≤ ((B.filter fun u => rounded p d u = rounded p d x).card:ℝ)) →
+    (reachedNew d.G L P W (f 0) v pieces a).card < ⌈19/δ^2⌉₊ :=
+  few_new_of_rates hd hs he (WeightRates.fixed hd he)
 end
 end AHC.State.Sample

@@ -39,9 +39,6 @@ theorem record (d : Data) (ps : P ⊆ S) (ne : S.Nonempty) (size : S.card ≤ k)
   intro v m
   exact ⟨g ⟨v,m⟩,congrArg Subtype.val (Function.leftInverse_invFun g.injective ⟨v,m⟩)⟩
 
-def factor (k : ℕ) := Fintype.card
-  (Finset (Fin k) × Finset (Fin k × Fin k) × Finset (Fin k × Fin k))
-
 theorem count (X : Finset Names) (k : ℕ) :
     Fintype.card (Code X k) = X.card ^ k * factor k := by
   unfold Code factor

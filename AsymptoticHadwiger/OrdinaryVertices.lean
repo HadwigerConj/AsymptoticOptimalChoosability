@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.LabelColouring
 import AsymptoticHadwiger.MinimumDegree
 
@@ -66,17 +67,13 @@ theorem Extremal.label_weight (h : Extremal (paperParams δ hd t ht) F U d)
   rw [card]
   linarith only [Nat.ceil_lt_add_one (by positivity : 0 ≤ 2 * (t:ℝ)^(0.9999:ℝ))]
 
-theorem ordinary_nonempty (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem ordinary_nonempty_of_rates (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     ∀ (F : SimpleGraph ℕ) (U : Names) (d : Data),
     (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → Extremal p F U d →
       (1+ε/2)*t < value p d → d.O.Nonempty := by
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [lim.eventually ((tendsto_rpow_atTop
-    (by norm_num : (0:ℝ) < 0.0001)).eventually_ge_atTop (6/ε)),
-    lim.eventually ((tendsto_rpow_atTop
-    (by norm_num : (0:ℝ) < 0.1)).eventually_ge_atTop 4)] with t large b
+  filter_upwards [rates₀.ordinary, rates₀.tenth] with t large b
   intro ht p F U d n h high
   by_contra bad
   simp only [value,not_nonempty_iff_eq_empty.mp bad,sum_empty,zero_div,add_zero] at high
@@ -87,6 +84,14 @@ theorem ordinary_nonempty (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < 
   rw [mul_right_comm _ ε,← rpow_add tp,show (0.0001:ℝ)+0.9999=1 by norm_num,rpow_one] at small
   linarith only [h.label_weight hs b n,high,small,
     one_le_rpow ht.le (by norm_num : (0:ℝ) ≤ 0.9999)]
+
+theorem ordinary_nonempty (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    ∀ (F : SimpleGraph ℕ) (U : Names) (d : Data),
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → Extremal p F U d →
+      (1+ε/2)*t < value p d → d.O.Nonempty :=
+  ordinary_nonempty_of_rates δ hd hs he (WeightRates.fixed hd he)
 
 end
 end AHC.State

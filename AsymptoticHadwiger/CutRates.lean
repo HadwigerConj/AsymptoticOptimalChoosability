@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.CutContradiction
 
 namespace AHC.State
@@ -16,15 +17,13 @@ open Real Filter
 variable {δ ε : ℝ} {hd : 0 < δ} {t : ℕ} {ht : 1 < (t:ℝ)}
 
 
-theorem big_margin (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem big_margin_of_rates (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let D := (t:ℝ)^(0.99998:ℝ)
     100*D ≤ p.β*(ε*t) ∧ 100*D ≤ ε*t ∧
     1 ≤ (p.R:ℝ)*p.β ∧ 2*(t:ℝ)^(-0.029:ℝ) ≤ (t:ℝ)^(-0.01:ℝ) := by
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [lim.eventually ((tendsto_rpow_atTop
-    (by norm_num : (0:ℝ) < 0.000005)).eventually_ge_atTop (max 2 (100/ε)))] with t b
+  filter_upwards [rates₀.margin] with t b
   intro ht p D
   have tp : 0 < (t:ℝ) := by linarith
   change max 2 (100/ε) ≤ (t:ℝ)^(0.000005:ℝ) at b
@@ -52,6 +51,14 @@ theorem big_margin (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
   · apply (mul_le_mul_of_nonneg_right big (rpow_nonneg tp.le _)).trans
     rw [← rpow_add tp]
     exact rpow_le_rpow_of_exponent_le ht.le (by norm_num)
+
+theorem big_margin (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let D := (t:ℝ)^(0.99998:ℝ)
+    100*D ≤ p.β*(ε*t) ∧ 100*D ≤ ε*t ∧
+    1 ≤ (p.R:ℝ)*p.β ∧ 2*(t:ℝ)^(-0.029:ℝ) ≤ (t:ℝ)^(-0.01:ℝ) :=
+  big_margin_of_rates δ hd hs he (WeightRates.fixed hd he)
 
 theorem row_errors (h : Extremal (paperParams δ hd t ht) F U d)
     (hs : δ ≤ 0.01) (r : Row (paperParams δ hd t ht) d P) :

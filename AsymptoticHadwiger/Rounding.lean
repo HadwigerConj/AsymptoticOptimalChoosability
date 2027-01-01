@@ -31,7 +31,7 @@ theorem reciprocal (y : ℝ) (py : 0 < y) (n : ℕ) :
     1 / (y^(0.00001:ℝ))^n = y^(-(0.00001*(n:ℝ))) := by
   rw [rpow_neg py.le,rpow_mul py.le,rpow_natCast,one_div]
 
-/-- Lemma 30, allowing different edge sizes and singleton degrees below
+/-- Lemma 31, allowing different edge sizes and singleton degrees below
 one. There is no restriction on the number of vertices or parallel edges. -/
 theorem rounding : ∀ᶠ t : ℕ in atTop,
     ∀ {α : Type} [DecidableEq α] {V : Names} {F : Finset α} {e : α → Names} {a : α → ℝ}

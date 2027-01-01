@@ -1,18 +1,5 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.CutRates
-
-namespace AHC.Matching
-open State
-noncomputable section
-
-/-- Version sufficient for the separator, allowing mixed edge sizes and
-degrees below one. -/
-def Rounds (t : ℕ) : Prop :=
-  ∀ {α : Type} [DecidableEq α] {V : Names} {F : Finset α} {e : α → Names} {a : α → ℝ},
-    V.card ≤ t^2 →
-    Fractional V F e a ⌊(t:ℝ)^(0.00001:ℝ)⌋₊ ((t:ℝ)^(-0.01:ℝ)) →
-    ∃ ν, Law F e a ((t:ℝ)^(-0.00007:ℝ)) ν
-end
-end AHC.Matching
 
 namespace AHC.State
 open Finset
@@ -58,15 +45,14 @@ def NoCut (p : Params) (U : Names) (d : Data) : Prop :=
     (Z.card:ℝ) ≤ (p.t:ℝ)^(0.99998:ℝ) → Admissible p U B →
     cost p.q B ≤ (p.t:ℝ)^(0.9:ℝ) → isolates p d b B → False
 
-theorem separator_of_rounding (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ), Rounds t →
+theorem separator_of_rounding_of_rates (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ), Rounds t →
     let p := paperParams δ hd t ht
     ∀ (F : SimpleGraph ℕ) (U : Names) (d : Data),
     (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → Extremal p F U d →
       (1+ε/2)*t < value p d → NoCut p U d := by
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [eventual_min_degree δ hd he,interior_rates hd hs he,big_margin δ hd hs he,
-    lim.eventually ((tendsto_rpow_atTop (by norm_num : (0:ℝ) < 0.5)).eventually_ge_atTop 2)]
+  filter_upwards [eventual_min_degree_of_rates δ hd he rates₀,interior_rates_of_rates hd hs he rates₀,big_margin_of_rates δ hd hs he rates₀,
+    rates₀.square]
     with t deg rates room large
   intro ht round p F U d n h high b Y Z B g z adm cheap iso
   have pos : 0 < (t:ℝ) := by linarith
@@ -118,6 +104,14 @@ theorem separator_of_rounding (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 
       rwa [rpow_add pos _ 1,rpow_one] at u
     unfold m
     linarith only [strong,z,l,block,err,dp]
+
+theorem separator_of_rounding (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ), Rounds t →
+    let p := paperParams δ hd t ht
+    ∀ (F : SimpleGraph ℕ) (U : Names) (d : Data),
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → Extremal p F U d →
+      (1+ε/2)*t < value p d → NoCut p U d :=
+  separator_of_rounding_of_rates δ hd hs he (WeightRates.fixed hd he)
 end Boundary
 
 end

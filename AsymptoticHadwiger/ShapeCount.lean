@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.SampleShapes
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -19,15 +20,13 @@ theorem exponent (hd : 0 < δ) (hs : δ ≤ 1/100) :
   have b := mul_le_mul_of_nonneg_left a.le hd.le
   nlinarith only [b,hs,mul_le_mul_of_nonneg_left hs hd.le]
 
-theorem cost (hd : 0 < δ) (hs : δ ≤ 1/100) :
-    ∀ᶠ t : ℕ in atTop, ∀ (_ : 1 < (t:ℝ)),
+theorem cost_of_rates (hd : 0 < δ) (hs : δ ≤ 1/100) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ (_ : 1 < (t:ℝ)),
     let k := ⌈6/δ⌉₊
     ∀ X : Finset Names, (X.card:ℝ) ≤ (t:ℝ)^(8*(δ^2/25)) →
       ((k:ℝ)+1)*(Fintype.card (Code X k) * scale t^600) ≤ scale t^620 := by
   let k := ⌈6/δ⌉₊
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [lim.eventually ((tendsto_rpow_atTop (by norm_num : (0:ℝ) < 0.0005)).eventually_ge_atTop
-    (((k:ℝ)+1)*factor k))] with t size
+  filter_upwards [rates₀.shapes] with t size
   intro ht k' X c
   have tp := zero_lt_one.trans ht
   have g := mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg _) c k) size
@@ -40,6 +39,13 @@ theorem cost (hd : 0 < δ) (hs : δ ≤ 1/100) :
   change ((k:ℝ)+1) * (((X.card:ℝ)^k * factor k) * scale t^600) ≤ _
   rw [← mul_assoc,mul_left_comm]
   exact mul_le_mul_of_nonneg_right (g.trans h) (by positivity)
+
+theorem cost (hd : 0 < δ) (hs : δ ≤ 1/100) :
+    ∀ᶠ t : ℕ in atTop, ∀ (_ : 1 < (t:ℝ)),
+    let k := ⌈6/δ⌉₊
+    ∀ X : Finset Names, (X.card:ℝ) ≤ (t:ℝ)^(8*(δ^2/25)) →
+      ((k:ℝ)+1)*(Fintype.card (Code X k) * scale t^600) ≤ scale t^620 :=
+  cost_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 
 end Shapes
 end

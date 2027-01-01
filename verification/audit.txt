@@ -1,4 +1,4 @@
-Axiom audit passed for 5304 theorem declarations (including generated lemmas).
+Axiom audit passed for 5595 theorem declarations (including generated lemmas).
 'AHC.Path.Network.auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Path.Network.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Path.Network.interval_in_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -346,10 +346,12 @@ Axiom audit passed for 5304 theorem declarations (including generated lemmas).
 'AHC.Local.bag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Local.Good.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Local.thin_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AHC.Local.sparse_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Local.cover_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Local.local_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Local.fixed_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Local.uniform_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AHC.Local.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Local.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Cells.Expands.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.Cells.core' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -750,3 +752,7 @@ Axiom audit passed for 5304 theorem declarations (including generated lemmas).
 'AHC.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AHC.State.Sample.Frame.no_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AHC.Quantitative.weighted_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AHC.Quantitative.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AHC.explicitError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AHC.explicit_colour' depends on axioms: [propext, Classical.choice, Quot.sound]

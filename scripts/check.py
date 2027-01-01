@@ -74,7 +74,7 @@ def main():
     rows = re.findall(r"^\| (\d+) \| \x60([^|\x60]+)\x60 \| \*\*Proved\*\* \|",
                       read("docs/RESULTS.md"), re.M)
     results = paper["results"]
-    require([r["number"] for r in results] == list(range(1, 31)), "Missing result number")
+    require([r["number"] for r in results] == list(range(1, 32)), "Missing result number")
     require(rows == [(str(r["number"]), r["label"]) for r in results], "Result index mismatch")
     checks = read("verification/index.txt").splitlines()
     require(len(checks) == len(results), "Missing declaration checks")
@@ -90,7 +90,18 @@ def main():
         require(theorem["declaration"] == results[n-1]["first_declaration"]
                 and checks[n-1] in read("verification/audit.txt"), f"Check Theorem {n}")
 
-    print(f"Matched {len(files)} files and {len(results)} numbered results.")
+    explicit = status["explicit_error"]
+    require(explicit == paper["explicit_error"] and explicit["equation"] == "17.6"
+            and explicit["declaration"] == "AHC.explicit_colour"
+            and explicit["list_declaration"] == "AHC.explicitError"
+            and explicit["file"] in lean["files"], "Missing proof of equation (17.6)")
+    for name in (explicit["declaration"], explicit["list_declaration"]):
+        match = re.search(r"^'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]$",
+                          read("verification/audit.txt"), re.M)
+        require(match and set(match[1].split(", ")) <= allowed,
+                f"Check the recorded axioms for {name}")
+
+    print(f"Matched {len(files)} files and {len(results)} numbered results, plus equation (17.6).")
     print(f"Verified the recorded audit of {count} theorem declarations and replay of {len(replay)} modules.")
 
 

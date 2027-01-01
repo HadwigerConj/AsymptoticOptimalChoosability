@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.ChooseEnd
 namespace AHC.State.Sample
 open Finset
@@ -23,8 +24,8 @@ open Filter
 /-- Lemma 13. Only the lower bounds needed for sampling are retained.
 The pieces in Section 4 have degree at least t^0.98/3, tolerate t^0.95
 deletions and have at least t^0.948 members of each class present. -/
-theorem miss_end {δ : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem miss_end_of_rates {δ : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let y := (t:ℝ)^(0.12:ℝ)
     let a := (t:ℝ)^(0.945:ℝ)
@@ -43,7 +44,7 @@ theorem miss_end {δ : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) :
       (∀ x ∈ P, L i x → x = u) ∧
       ∀ W ∈ D, a ≤ (hood d.G W u).card → ∀ x ∈ W, ¬L i x := by
   let c := (1+(1+δ))/((1+δ)-1)
-  filter_upwards [scale_large 3000,scale_large (2^(⌈c⌉₊+2)),eventual_room δ hd hs]
+  filter_upwards [rates₀.big,rates₀.ends,rates₀.room hd hs]
     with t big many room
   intro ht p y a F U d v small L P f n free D path fixed count reg off freq act
   obtain ⟨nr,rho,rank,un,ln,sz⟩ := scale_budget hd hs ht big small
@@ -77,5 +78,26 @@ theorem miss_end {δ : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) :
     obtain ⟨a,b⟩ := mem_filter.mp hx
     exact mem_filter.mpr ⟨a,u,pu,b⟩
   exact j W (mem_filter.mpr ⟨w,reach.trans (Nat.cast_le.mpr (card_le_card inc))⟩)
+
+theorem miss_end {δ : ℝ} (hd : 0 < δ) (hs : δ ≤ 0.01) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let y := (t:ℝ)^(0.12:ℝ)
+    let a := (t:ℝ)^(0.945:ℝ)
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {P : Names} {f : ℕ → ℕ} {n : ℕ} {free : Names} {D : Finset Names},
+    FirstPath d p.q y L P f n (rounded p d) (1+δ) →
+    (∀ u ∈ ({f 0,f n} : Names), u ∉ free →
+       (t:ℝ)^(0.4:ℝ) < (replacements d p.q y L (parity f n 1) u).card) →
+    D.card ≤ ⌈1/p.β⌉₊ →
+    (∀ W ∈ D, Region d W a) →
+    (∀ W ∈ D, ∀ u ∈ parity f n 1, ∀ x ∈ W, ¬d.G.Adj u x) →
+    (∀ W ∈ D, ∀ i ∈ d.A, (contact L W i).Nonempty → a ≤ (contact L W i).card) →
+    (∀ W ∈ D, ∀ i ∈ d.A, ∀ x ∈ W, L i x → x ∉ exceptional d p.q y i → d.G.Adj x i) →
+    ∃ u ∈ ({f 0,f n} : Names), u ∈ free ∧ ∃ i ∈ misses d P, L i u ∧
+      (∀ x ∈ P, L i x → x = u) ∧
+      ∀ W ∈ D, a ≤ (hood d.G W u).card → ∀ x ∈ W, ¬L i x :=
+  miss_end_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 end
 end AHC.State.Sample

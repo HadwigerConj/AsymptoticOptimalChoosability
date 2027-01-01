@@ -9,6 +9,14 @@ noncomputable section
 open Filter Real
 variable {t R : ℕ} {ε ζ : ℝ}
 
+/-- Lemma 27. Every ball of radius s lies in a set of weak diameter at most
+8s. The multiplicity bounds the number of sets through each vertex. -/
+theorem sparse_cover {V : Type} [Fintype V] [DecidableEq V] {F : SimpleGraph V}
+    (minor : HadAtMost F t) (s : ℕ) :
+    ∃ A : Finset (Finset V), Sparse F s (8*s) (multiplicity (t+1) s) A := by
+  obtain ⟨o,h⟩ := thin_order minor
+  exact ⟨cover F o s, h.sparse s⟩
+
 /-- Explicit bounds, uniform for all integer radii up to t. The same
 number of trimming steps works for every graph and every such radius. -/
 theorem regions (p : 0 < ε) (e : ε ≤ 1) (z : 3*ε ≤ ζ)
@@ -20,8 +28,8 @@ theorem regions (p : 0 < ε) (e : ε ≤ 1) (z : 3*ε ≤ ζ)
   obtain ⟨n,hn,ub,l,g⟩ := length_choice p e big scale
   refine ⟨n,hn,ub,?_⟩
   intro R rt V _ F minor
-  obtain ⟨o,h⟩ := thin_order minor
-  exact (h.sparse (n*(2*R))).partition hn p e z (cover_condition p big scale rt l g)
+  obtain ⟨A,h⟩ := sparse_cover minor (n*(2*R))
+  exact h.partition hn p e z (cover_condition p big scale rt l g)
 
 def AtScale (t R : ℕ) (C ζ : ℝ) : Prop :=
   ∃ d b : ℕ, (d:ℝ) ≤ C * R * log t ∧ (b:ℝ) ≤ C * R * log t ∧
@@ -42,7 +50,19 @@ theorem uniform_partition (p : 0 < ε) (e : ε ≤ 1) (z : 3*ε ≤ ζ)
     nlinarith only [b,mul_le_mul_of_nonneg_right a p.le,mul_nonneg p.le
       (Nat.cast_nonneg (α := ℝ) R)]
 
-/-- Lemma 27. The threshold is independent of the graph. -/
+/-- Lemma 28. The same radius bounds the weak diameter of a part and the
+distance needed to determine the part containing a vertex. -/
+theorem partition_bound (hz : 0 < ζ) (hu : ζ ≤ 1) (ht : 300/ζ ≤ (t:ℝ)) (rt : R ≤ t) :
+    AtScale t R (5100/ζ) ζ := by
+  have prod : (300:ℝ) ≤ t * ζ := (div_le_iff₀ hz).mp ht
+  have big : (100:ℝ) ≤ t := by
+    nlinarith only [prod, mul_le_mul_of_nonneg_left hu (Nat.cast_nonneg (α := ℝ) t)]
+  have ratio : (5100:ℝ)/ζ = 1700/(ζ/3) := by field_simp; ring
+  rw [ratio]
+  exact uniform_partition (by positivity) (by linarith) (by linarith)
+    big (by linarith only [prod]) rt
+
+/-- The threshold is independent of the graph and the radius up to t. -/
 theorem local_partition (pos : 0 < ζ) : ∃ C : ℝ, 0 < C ∧
     ∀ᶠ t : ℕ in atTop, ∀ R ≤ t, AtScale t R C ζ := by
   obtain ⟨ε,p,e,z⟩ := parameters pos

@@ -8,11 +8,11 @@
     "David R. Wood",
     "Youngho Yoo"
   ],
-  "source_revision": "b73986f9cb58ebe1b564fc937eadb26299a22952",
-  "verified_revision": "ca97dd35ef6481dc1e71fef7c3f409d7e71bdb93",
+  "source_revision": "534bbc2a1d7c931b99c456f9a096f1626c0a3719",
+  "verified_revision": "534bbc2a1d7c931b99c456f9a096f1626c0a3719",
   "source_directory": "Lean",
   "lean_sources": "LEAN-SOURCE-MANIFEST.json",
-  "source_tree": "7133f68767057d6c1098c3919ed5621ce98a256f",
+  "source_tree": "b84f73f8d5d75ec2a43205b0308627f78c7e10e1",
   "source_paths": "Each Lean source has the same relative path under Lean/ in the source repository as in the root of this distribution.",
   "direct_dependencies": [
     {
@@ -26,5 +26,6 @@
     "PROOF-GUIDE.md",
     "docs/RESULTS.md"
   ],
-  "ai_statement": "Following the authors' instructions, ChatGPT 6.3 Astra found the proof and produced the Lean verification. This pre-release version of the paper has been substantially revised by the authors, and will be further refined before final release."
+  "ai_statement": "Following the authors' instructions, ChatGPT 6.3 Astra found the proof and produced the Lean verification. This pre-release version of the paper has been substantially revised by the authors, and will be further refined before final release.",
+  "revision_note": "The manuscript and Lean directory in this revision match the verified sources byte for byte."
 }

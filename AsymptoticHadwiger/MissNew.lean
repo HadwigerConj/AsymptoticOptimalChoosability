@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.MovedMiss
 import AsymptoticHadwiger.PieceSelection
 namespace AHC.State.Sample
@@ -31,8 +32,8 @@ open Filter
 
 /-- Lemma 21. The two configurations, the candidate bound and the
 partition properties are the inputs from Sections 9 and 10. -/
-theorem miss_new (hd : 0 < δ) (hs : δ ≤ 0.01) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem miss_new_of_rates (hd : 0 < δ) (hs : δ ≤ 0.01) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let y := (t:ℝ)^(0.12:ℝ)
     let a := (t:ℝ)^(0.945:ℝ)
@@ -49,8 +50,8 @@ theorem miss_new (hd : 0 < δ) (hs : δ ≤ 0.01) :
     (∀ B ∈ D, ∀ x ∈ B, Additional p d y C S x ∧ ¬Substitute p d y L C S (f 0) x ∧
       ∀ b ∈ S.erase (f 0), ¬d.G.Adj b x) →
     ∃ l ∈ misses d N, ∀ B ∈ D, a ≤ (hood d.G B v).card → ∀ x ∈ B, ¬L l x := by
-  filter_upwards [scale_large 3000,scale_large (2^(⌈6/δ⌉₊+⌈6/δ⌉₊)),eventual_room δ hd hs,
-    route hd hs] with t big few room rt
+  filter_upwards [rates₀.big,rates₀.twice,rates₀.room hd hs,
+    route_of_rates hd hs rates₀] with t big few room rt
   intro ht p y a F U d vld small L C P W S N J' f n i j u v I₀ I₁ I₂ H₀ l₀ m₀ ω g D
     s mv member lighter initial number reg freq extra
   obtain ⟨nr,rho,rank,un,ln,sz⟩ := scale_budget hd hs ht big small
@@ -98,5 +99,25 @@ theorem miss_new (hd : 0 < δ) (hs : δ ≤ 0.01) :
   intro B b adj x m e
   obtain ⟨t,h,k⟩ := hit B (mem_filter.mpr ⟨b,adj⟩) l miss.1 ⟨x,mem_filter.mpr ⟨m,e⟩⟩
   exact no t h k
+
+theorem miss_new (hd : 0 < δ) (hs : δ ≤ 0.01) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let y := (t:ℝ)^(0.12:ℝ)
+    let a := (t:ℝ)^(0.945:ℝ)
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {C P W S N : Names} {J' : Set ℕ} {f : ℕ → ℕ}
+      {n i j u v : ℕ} {I₀ I₁ I₂ : Names} {H₀ l₀ m₀ ω g : ℝ} {D : Finset Names},
+    Designations p d y δ L C P W S J' f n i j u I₀ I₁ I₂ H₀ l₀ m₀ ω g →
+    ∀ (_ : MovedPath p d y δ L C P S N (f 0) v j J'),
+    Substitute p d y L C S (f 0) v → rounded p d v ≤ rounded p d (f 0) →
+    Sampled d p.q y (S ∪ N) → D.card ≤ ⌈1/p.β⌉₊ →
+    (∀ B ∈ D, Region d B a) →
+    (∀ B ∈ D, ∀ l ∈ d.A, (contact L B l).Nonempty → a ≤ (contact L B l).card) →
+    (∀ B ∈ D, ∀ x ∈ B, Additional p d y C S x ∧ ¬Substitute p d y L C S (f 0) x ∧
+      ∀ b ∈ S.erase (f 0), ¬d.G.Adj b x) →
+    ∃ l ∈ misses d N, ∀ B ∈ D, a ≤ (hood d.G B v).card → ∀ x ∈ B, ¬L l x :=
+  miss_new_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 end
 end AHC.State.Sample

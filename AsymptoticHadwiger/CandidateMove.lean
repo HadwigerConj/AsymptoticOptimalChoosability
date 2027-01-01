@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.CopyDesignation
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -24,8 +25,8 @@ def Ready : Prop :=
       LightPath p d (z^120) δ L C c.S v w (c.f c.n) → ∀ t ∈ c.S.erase (c.f 0), ¬d.G.Adj t w)
 
 set_option maxRecDepth 4096 in
-theorem ready (hd : 0 < δ) (hs : δ ≤ 1/100) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem ready_of_rates (hd : 0 < δ) (hs : δ ≤ 1/100) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
@@ -33,7 +34,7 @@ theorem ready (hd : 0 < δ) (hs : δ ≤ 1/100) :
     ∀ {L : ℕ → ℕ → Prop} {C : Names} {J : Set ℕ} {G cost : ℝ}
       (c : ReturnCopy p d z δ L C J G cost), c.Ready := by
   have hδ : δ ≤ 0.01 := by linarith only [hs]
-  filter_upwards [scale_large 3000,eventual_room δ hd hδ,route hd hδ,connections hd hδ]
+  filter_upwards [rates₀.big,rates₀.room hd hδ,route_of_rates hd hδ rates₀,connections_of_rates hd hδ rates₀]
     with t big room rt conn
   intro ht p z F U d ext sz L C J G cost c v hv
   have ey : (t:ℝ)^(0.12:ℝ) = z^120 := by unfold z; rw [scale_pow ht]; norm_num
@@ -53,6 +54,16 @@ theorem ready (hd : 0 < δ) (hs : δ ≤ 1/100) :
     exact c.pair.relocate c.config test ext (room ht) app hv.1 hv.2 width ad e s
       (fun h => y.1 out h (.inl e)) (y.2 e.symm) t
   exact fun w ad s => (use w ad s).1
+
+theorem ready (hd : 0 < δ) (hs : δ ≤ 1/100) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {C : Names} {J : Set ℕ} {G cost : ℝ}
+      (c : ReturnCopy p d z δ L C J G cost), c.Ready :=
+  ready_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 
 theorem move (r : c.Ready) (hv : c.candidate v) (u : c.usable v w) :
     Nonempty (MovedPath p d (z^120) δ L C c.P c.S (newSet c.P c.W c.f c.x v w)

@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.WeightAtEnd
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -22,16 +23,16 @@ namespace Frame
 
 open Filter
 
-theorem choose {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem choose_of_rates {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
     (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
     ∃ κ C D B P f n, Frame p d z δ (classProfile d κ) C D B P κ f n := by
   have hδ : δ ≤ 0.01 := by linarith only [hs]
-  filter_upwards [minimum_path hd hs he,scale_large 3000,scale_large (2^(⌈6/δ⌉₊+1)),
-    eventual_room δ hd hδ] with t path big few room
+  filter_upwards [minimum_path_of_rates hd hs he rates₀,rates₀.big,rates₀.oneMore,
+    rates₀.room hd hδ] with t path big few room
   intro ht p z F U d ext sz high
   obtain ⟨κ,B,C,D,P,f,n,dom,sub,a,mn,count⟩ := path ht ext sz high
   obtain ⟨nr,rho,rank,un,_,u⟩ := scale_budget hd hδ ht big sz
@@ -44,6 +45,15 @@ theorem choose {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
     (Nat.add_le_add_right cap 1)).trans few
   exact ⟨κ,C,D,B,T,g,m,dom,⟨dom.path rate hd hs tc l b,cap,lim,test,room ht,F,U,space,ext⟩,
     b,low,count⟩
+
+theorem choose {ε : ℝ} (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∃ κ C D B P f n, Frame p d z δ (classProfile d κ) C D B P κ f n :=
+  choose_of_rates hd hs he (WeightRates.fixed hd he)
 
 variable (r : Frame p d z δ L C D B P κ f n)
 include r

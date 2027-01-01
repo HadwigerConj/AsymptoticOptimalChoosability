@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.Separator
 import AsymptoticHadwiger.OrdinaryVertices
 import AsymptoticHadwiger.Anchor
@@ -67,15 +68,15 @@ theorem NoCut.connected (no : NoCut p U d) (v : Valid p F U d)
   by_contra n
   exact r.label _ iq (v.active ia) _ yq (v.active ya) (v.clique _ ia _ ya n)
 
-theorem connectivity_of_rounding (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ), Matching.Rounds t →
+theorem connectivity_of_rounding_of_rates (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ), Matching.Rounds t →
     let p := paperParams δ hd t ht
     ∀ (F : SimpleGraph ℕ) (U : Names) (d : Data),
     (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → Extremal p F U d →
       (1+ε/2)*t < value p d → ∀ Z : Names, (Z.card:ℝ) ≤ (t:ℝ)^(0.99998:ℝ) →
         Joined d.G (d.O \ Z) := by
-  filter_upwards [separator_of_rounding δ hd hs he,ordinary_nonempty δ hd hs he,
-    eventual_min_degree δ hd he,big_margin δ hd hs he] with t sep non deg room
+  filter_upwards [separator_of_rounding_of_rates δ hd hs he rates₀,ordinary_nonempty_of_rates δ hd hs he rates₀,
+    eventual_min_degree_of_rates δ hd he rates₀,big_margin_of_rates δ hd hs he rates₀] with t sep non deg room
   intro ht law p F U d n h high Z z
   apply (sep ht law F U d n h high).connected h.toValid z
   obtain ⟨i,hi⟩ := non ht F U d n h high
@@ -86,6 +87,15 @@ theorem connectivity_of_rounding (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he
     linarith only [z,u,(room ht).2.1,mul_pos he tp]
   obtain ⟨x,hx,o⟩ := exists_mem_notMem_of_card_lt_card (Nat.cast_lt.mp lt)
   exact ⟨x,mem_sdiff.mpr ⟨sub hx,o⟩⟩
+
+theorem connectivity_of_rounding (δ : ℝ) (hd : 0 < δ) (hs : δ ≤ 0.01) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ), Matching.Rounds t →
+    let p := paperParams δ hd t ht
+    ∀ (F : SimpleGraph ℕ) (U : Names) (d : Data),
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → Extremal p F U d →
+      (1+ε/2)*t < value p d → ∀ Z : Names, (Z.card:ℝ) ≤ (t:ℝ)^(0.99998:ℝ) →
+        Joined d.G (d.O \ Z) :=
+  connectivity_of_rounding_of_rates δ hd hs he (WeightRates.fixed hd he)
 end Boundary
 
 end

@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.BoundaryRoute
 
 namespace AHC.State.Sample
@@ -22,14 +23,14 @@ structure OrderTests (p : Params) (d : Data) (y δ z : ℝ) (k : ℕ) : Prop whe
     (∃ a, PrivateAt L P (f n) a ∧ ¬L a x ∧ ¬L a v)
 
 open Filter in
-theorem order_tests (hd : 0 < δ) (hs : δ ≤ 1/100) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem order_tests_of_rates (hd : 0 < δ) (hs : δ ≤ 1/100) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
     (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
     OrderTests p d ((t:ℝ)^(0.12:ℝ)) δ (scale t) ⌈6/δ⌉₊ := by
   have h : δ ≤ 0.01 := by norm_num at *; linarith
-  filter_upwards [scale_large 3000,eventual_room δ hd h,route hd h] with t big room rt
+  filter_upwards [rates₀.big,rates₀.room hd h,route_of_rates hd h rates₀] with t big room rt
   intro ht p F U d vld small
   obtain ⟨_,_,_,_,_,sz⟩ := scale_budget hd h ht big small
   have test := test_bounds hd ht big sz
@@ -38,6 +39,15 @@ theorem order_tests (hd : 0 < δ) (hs : δ ≤ 1/100) :
   intro L C P S J f n x v i h l r
   obtain ⟨⟨a,j,m,b⟩,miss,_⟩ := rt ht vld small l r
   exact ⟨⟨a,j,m,by rintro ⟨u,o,e⟩; exact b u o e⟩,miss⟩
+
+open Filter in
+theorem order_tests (hd : 0 < δ) (hs : δ ≤ 1/100) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    OrderTests p d ((t:ℝ)^(0.12:ℝ)) δ (scale t) ⌈6/δ⌉₊ :=
+  order_tests_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 
 /-- A vertex outside the discarded classes and the full family at the
 last end. The last field uses the maximal partial profile there. -/

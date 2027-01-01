@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.SupplyTwinRows
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -11,13 +12,11 @@ variable {p : Params} {F : SimpleGraph ℕ} {U : Names} {d : Data}
 
 open Filter Real
 
-theorem row_rounding (hd : 0 < δ) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem row_rounding_of_rates (hd : 0 < δ) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     1/p.u ≤ p.β^3 ∧ p.β ≤ δ/16 := by
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [lim.eventually ((tendsto_rpow_atTop (by positivity : 0 < δ^2/25)).eventually_ge_atTop
-      (16/δ))] with t large
+  filter_upwards [rates₀.rows] with t large
   intro ht p
   have tp := zero_lt_one.trans ht
   change 16/δ ≤ (t:ℝ)^(δ^2/25) at large
@@ -34,6 +33,12 @@ theorem row_rounding (hd : 0 < δ) :
     nlinarith
   rw [inv_eq_one_div,div_le_div_iff₀ (by positivity) (by norm_num)]
   linarith only [(div_le_iff₀ hd).mp large]
+
+theorem row_rounding (hd : 0 < δ) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    1/p.u ≤ p.β^3 ∧ p.β ≤ δ/16 :=
+  row_rounding_of_rates hd (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 
 end
 end AHC.State.Sample

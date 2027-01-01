@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.MinimumSample
 import AsymptoticHadwiger.DualBox
 namespace AHC.State.Sample
@@ -29,14 +30,12 @@ theorem levels (ext : Extremal p F U d) :
   rw [card_range] at b
   exact (Nat.cast_le.mpr b).trans (by push_cast; linarith only [Nat.floor_le p.hu.le])
 
-theorem level_limit (hd : 0 < δ) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem level_limit_of_rates (hd : 0 < δ) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
       ((d.O.image (rounded p d)).card:ℝ) * ⌈1/p.β⌉₊ ≤ (t:ℝ)^(8*(δ^2/25)) := by
-  have lim : Tendsto (fun t : ℕ => (t:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [lim.eventually ((tendsto_rpow_atTop
-    (by positivity : 0 < δ^2/25)).eventually_ge_atTop 6)] with t large
+  filter_upwards [rates₀.levels] with t large
   intro ht p F U d ext
   have tp := zero_lt_one.trans ht
   let a := (t:ℝ)^(δ^2/25)
@@ -58,6 +57,13 @@ theorem level_limit (hd : 0 < δ) :
   rw [mul_comm (8:ℝ),rpow_mul tp.le,rpow_ofNat]
   change 3*a^6*(2*a) ≤ a^8
   nlinarith only [mul_le_mul_of_nonneg_right large (by positivity : 0 ≤ a^7)]
+
+theorem level_limit (hd : 0 < δ) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+      ((d.O.image (rounded p d)).card:ℝ) * ⌈1/p.β⌉₊ ≤ (t:ℝ)^(8*(δ^2/25)) :=
+  level_limit_of_rates hd (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 
 end Classes
 end

@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.SecondPieces
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -30,6 +31,23 @@ theorem partition {κ : ℕ → Names} {α : ℝ} (ix : Classes.Index p d z L C 
 open Filter
 
 set_option maxRecDepth 4096 in
+theorem exclude_moves_of_rates (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∀ {L : ℕ → ℕ → Prop} {C : Names} {J : Set ℕ} {G cost : ℝ}
+      (c : ReturnCopy p d z δ L C J G cost) {κ : ℕ → Names} {B : Names} {w : ℕ},
+    Classes.Index p d z L C κ → ((d.O \ C).card:ℝ) ≤ z^994 →
+    c.movable B w (t+ε*t/8) → False := by
+  filter_upwards [no_movable_of_rates hd hs he rates₀,rates₀.big,rates₀.pattern]
+    with t stop big few
+  intro ht p z F U d ext sz high L C J G cost c κ B w ix thin mov
+  obtain ⟨_,_,_,_,num,inv⟩ := scale_budget hd (by linarith only [hs]) ht big sz
+  obtain ⟨_,_,part⟩ := c.partition ix few thin inv num mov
+  exact stop ht ext sz high c part mov
+
 theorem exclude_moves (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
     ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
@@ -39,13 +57,8 @@ theorem exclude_moves (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
     ∀ {L : ℕ → ℕ → Prop} {C : Names} {J : Set ℕ} {G cost : ℝ}
       (c : ReturnCopy p d z δ L C J G cost) {κ : ℕ → Names} {B : Names} {w : ℕ},
     Classes.Index p d z L C κ → ((d.O \ C).card:ℝ) ≤ z^994 →
-    c.movable B w (t+ε*t/8) → False := by
-  filter_upwards [no_movable hd hs he,scale_large 3000,scale_large (2^⌈6/δ⌉₊)]
-    with t stop big few
-  intro ht p z F U d ext sz high L C J G cost c κ B w ix thin mov
-  obtain ⟨_,_,_,_,num,inv⟩ := scale_budget hd (by linarith only [hs]) ht big sz
-  obtain ⟨_,_,part⟩ := c.partition ix few thin inv num mov
-  exact stop ht ext sz high c part mov
+    c.movable B w (t+ε*t/8) → False :=
+  exclude_moves_of_rates hd hs he (WeightRates.fixed hd he)
 
 end ReturnCopy
 end

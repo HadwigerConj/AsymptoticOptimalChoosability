@@ -1,5 +1,6 @@
 replaying AsymptoticHadwiger
 replaying AsymptoticHadwiger.BorderSum
+replaying AsymptoticHadwiger.ErrorShares
 replaying AsymptoticHadwiger.PieceCosts
 replaying AsymptoticHadwiger.SingleFull
 replaying AsymptoticHadwiger.ContainerMass
@@ -26,6 +27,7 @@ replaying AsymptoticHadwiger.SmallCover
 replaying AsymptoticHadwiger.RoundEligible
 replaying AsymptoticHadwiger.Attachment
 replaying AsymptoticHadwiger.EarlierAccounting
+replaying AsymptoticHadwiger.WeightRates
 replaying AsymptoticHadwiger.SecondReplica
 replaying AsymptoticHadwiger.RowRounding
 replaying AsymptoticHadwiger.RelocatedPath
@@ -41,6 +43,7 @@ replaying AsymptoticHadwiger.ShortConnection
 replaying AsymptoticHadwiger.Exterior
 replaying AsymptoticHadwiger.SimultaneousLevels
 replaying AsymptoticHadwiger.PrescribedPieces
+replaying AsymptoticHadwiger.ErrorBudget
 replaying AsymptoticHadwiger.ActivationMove
 replaying AsymptoticHadwiger.TokenWeights
 replaying AsymptoticHadwiger.AvailableRows
@@ -87,6 +90,7 @@ replaying AsymptoticHadwiger.SelectEnds
 replaying AsymptoticHadwiger.CoinDraw
 replaying AsymptoticHadwiger.CellFamilies
 replaying AsymptoticHadwiger.RootAverage
+replaying AsymptoticHadwiger.ErrorPromotion
 replaying AsymptoticHadwiger.ComparePieces
 replaying AsymptoticHadwiger.PrefixSides
 replaying AsymptoticHadwiger.ListedLabels
@@ -186,6 +190,7 @@ replaying AsymptoticHadwiger.CommonSecondVertex
 replaying AsymptoticHadwiger.NamedMinor
 replaying AsymptoticHadwiger.PairMisses
 replaying AsymptoticHadwiger.InsertionSupply
+replaying AsymptoticHadwiger.ErrorEarlier
 replaying AsymptoticHadwiger.RoundOffers
 replaying AsymptoticHadwiger.CoinLocalLemma
 replaying AsymptoticHadwiger.InteriorWitness
@@ -205,6 +210,7 @@ replaying AsymptoticHadwiger.SampleBridge
 replaying AsymptoticHadwiger.SearchStage
 replaying AsymptoticHadwiger.MovedPieces
 replaying AsymptoticHadwiger.SafeChoice
+replaying AsymptoticHadwiger.ErrorRoots
 replaying AsymptoticHadwiger.Marking
 replaying AsymptoticHadwiger.CellTargets
 replaying AsymptoticHadwiger.ReplicaGain
@@ -256,12 +262,15 @@ replaying AsymptoticHadwiger.LocalDistribution
 replaying AsymptoticHadwiger.EndSpace
 replaying AsymptoticHadwiger.Restoration
 replaying AsymptoticHadwiger.OptimalRows
+replaying AsymptoticHadwiger.ErrorSupply
 replaying AsymptoticHadwiger.RoundCells
 replaying AsymptoticHadwiger.PairMoved
+replaying AsymptoticHadwiger.ErrorScales
 replaying AsymptoticHadwiger.StageSelection
 replaying AsymptoticHadwiger.GainTransfer
 replaying AsymptoticHadwiger.TwinSupply
 replaying AsymptoticHadwiger.CandidateMove
+replaying AsymptoticHadwiger.ErrorParts
 replaying AsymptoticHadwiger.JointSamples
 replaying AsymptoticHadwiger.EarlierNamedCost
 replaying AsymptoticHadwiger.ConflictDemand
@@ -276,6 +285,7 @@ replaying AsymptoticHadwiger.ContactTargets
 replaying AsymptoticHadwiger.Blocks
 replaying AsymptoticHadwiger.DeleteBound
 replaying AsymptoticHadwiger.CountPrescriptions
+replaying AsymptoticHadwiger.ErrorSize
 replaying AsymptoticHadwiger.ActivationLoss
 replaying AsymptoticHadwiger.EarlierTerminal
 replaying AsymptoticHadwiger.LocalOrder
@@ -313,6 +323,7 @@ replaying AsymptoticHadwiger.TileTrial
 replaying AsymptoticHadwiger.Supports
 replaying AsymptoticHadwiger.TokenCost
 replaying AsymptoticHadwiger.ProfileRules
+replaying AsymptoticHadwiger.ErrorRecords
 replaying AsymptoticHadwiger.CellRates
 replaying AsymptoticHadwiger.HeavyAddition
 replaying AsymptoticHadwiger.Reconnect
@@ -331,6 +342,7 @@ replaying AsymptoticHadwiger.FailedTests
 replaying AsymptoticHadwiger.ClassDomain
 replaying AsymptoticHadwiger.FirstPieces
 replaying AsymptoticHadwiger.PairGain
+replaying AsymptoticHadwiger.ErrorTower
 replaying AsymptoticHadwiger.ReturnLine
 replaying AsymptoticHadwiger.WindowGraphs
 replaying AsymptoticHadwiger.ReserveHistory
@@ -338,6 +350,7 @@ replaying AsymptoticHadwiger.Survivors
 replaying AsymptoticHadwiger.Prepared
 replaying AsymptoticHadwiger.FinishOrdering
 replaying AsymptoticHadwiger.ContainerAlgorithm
+replaying AsymptoticHadwiger.ErrorWeights
 replaying AsymptoticHadwiger.StarEdges
 replaying AsymptoticHadwiger.ThreePaths
 replaying AsymptoticHadwiger.LinkNeighbours
@@ -364,6 +377,7 @@ replaying AsymptoticHadwiger.LevelScales
 replaying AsymptoticHadwiger.RouteOdd
 replaying AsymptoticHadwiger.WindowInput
 replaying AsymptoticHadwiger.Partner
+replaying AsymptoticHadwiger.ErrorRounding
 replaying AsymptoticHadwiger.RoundLift
 replaying AsymptoticHadwiger.RouteThird
 replaying AsymptoticHadwiger.CellChoices
@@ -375,6 +389,7 @@ replaying AsymptoticHadwiger.TokenEstimates
 replaying AsymptoticHadwiger.CellPartition
 replaying AsymptoticHadwiger.NewFringe
 replaying AsymptoticHadwiger.NewCount
+replaying AsymptoticHadwiger.ErrorPreparation
 replaying AsymptoticHadwiger.MissEstimates
 replaying AsymptoticHadwiger.NoThree
 replaying AsymptoticHadwiger.EndReplacement
@@ -394,6 +409,7 @@ replaying AsymptoticHadwiger.CoinBound
 replaying AsymptoticHadwiger.StarCount
 replaying AsymptoticHadwiger.RetainedWeight
 replaying AsymptoticHadwiger.PairSides
+replaying AsymptoticHadwiger.ErrorPatterns
 replaying AsymptoticHadwiger.CountReserves
 replaying AsymptoticHadwiger.ArrangeEnds
 replaying AsymptoticHadwiger.CopyDesignation
@@ -436,6 +452,7 @@ replaying AsymptoticHadwiger.ReachedPartition
 replaying AsymptoticHadwiger.LocalAvoid
 replaying AsymptoticHadwiger.WindowMixing
 replaying AsymptoticHadwiger.WindowAverage
+replaying AsymptoticHadwiger.ErrorSearchRates
 replaying AsymptoticHadwiger.CellGrowth
 replaying AsymptoticHadwiger.CompareSubstitutes
 replaying AsymptoticHadwiger.Basic
@@ -452,6 +469,7 @@ replaying AsymptoticHadwiger.NewProfiles
 replaying AsymptoticHadwiger.ProjectedPairs
 replaying AsymptoticHadwiger.EarlierWeights
 replaying AsymptoticHadwiger.PairedAttachment
+replaying AsymptoticHadwiger.ErrorAssignment
 replaying AsymptoticHadwiger.RecordOverhead
 replaying AsymptoticHadwiger.RouteFirst
 replaying AsymptoticHadwiger.RootCapacity
@@ -513,11 +531,14 @@ replaying AsymptoticHadwiger.MissPieces
 replaying AsymptoticHadwiger.Gains
 replaying AsymptoticHadwiger.Isolated
 replaying AsymptoticHadwiger.ActivationStart
+replaying AsymptoticHadwiger.ErrorSchedule
 replaying AsymptoticHadwiger.CellLocal
 replaying AsymptoticHadwiger.SecondPositive
 replaying AsymptoticHadwiger.ColourParts
+replaying AsymptoticHadwiger.ErrorParameters
 replaying AsymptoticHadwiger.ReturnBound
 replaying AsymptoticHadwiger.PairAdjacent
+replaying AsymptoticHadwiger.ErrorTokens
 replaying AsymptoticHadwiger.EvenGain
 replaying AsymptoticHadwiger.ProjectionSplit
 replaying AsymptoticHadwiger.AdjustBothEnds
@@ -564,6 +585,7 @@ replaying AsymptoticHadwiger.PieceSelection
 replaying AsymptoticHadwiger.PartialTransversal
 replaying AsymptoticHadwiger.EarlierBound
 replaying AsymptoticHadwiger.SearchLedger
+replaying AsymptoticHadwiger.ErrorTiming
 replaying AsymptoticHadwiger.InteriorAccounting
 replaying AsymptoticHadwiger.RoundFinishSize
 replaying AsymptoticHadwiger.RoundSimultaneous
@@ -576,6 +598,7 @@ replaying AsymptoticHadwiger.InitialLists
 replaying AsymptoticHadwiger.TokenRates
 replaying AsymptoticHadwiger.RecordExtension
 replaying AsymptoticHadwiger.CoverByOnePiece
+replaying AsymptoticHadwiger.ErrorLevels
 replaying AsymptoticHadwiger.InteriorCover
 replaying AsymptoticHadwiger.TwinConflicts
 replaying AsymptoticHadwiger.OldWeight
@@ -617,6 +640,7 @@ replaying AsymptoticHadwiger.ShortReachedList
 replaying AsymptoticHadwiger.HeavyNeighbour
 replaying AsymptoticHadwiger.CellMerge
 replaying AsymptoticHadwiger.ContainerBatch
+replaying AsymptoticHadwiger.ErrorCalibration
 replaying AsymptoticHadwiger.PairTransfer
 replaying AsymptoticHadwiger.NewHeavy
 replaying AsymptoticHadwiger.Relocation
@@ -634,6 +658,7 @@ replaying AsymptoticHadwiger.CoinTicketMoment
 replaying AsymptoticHadwiger.CopyRequests
 replaying AsymptoticHadwiger.LevelEstimates
 replaying AsymptoticHadwiger.RepairEstimate
+replaying AsymptoticHadwiger.ErrorEstimates
 replaying AsymptoticHadwiger.ActivationChoice
 replaying AsymptoticHadwiger.PreparedEnd
 replaying AsymptoticHadwiger.SubstituteBounds
@@ -648,6 +673,7 @@ replaying AsymptoticHadwiger.CountNew
 replaying AsymptoticHadwiger.Sampling
 replaying AsymptoticHadwiger.LiveEdges
 replaying AsymptoticHadwiger.LabelColouring
+replaying AsymptoticHadwiger.ErrorLocalBudget
 replaying AsymptoticHadwiger.Route
 replaying AsymptoticHadwiger.ListDistribution
 replaying AsymptoticHadwiger.SampleLargest
@@ -656,6 +682,8 @@ replaying AsymptoticHadwiger.WitnessDegrees
 replaying AsymptoticHadwiger.AugmentedRows
 replaying AsymptoticHadwiger.Attachments
 replaying AsymptoticHadwiger.ReserveLimit
+replaying AsymptoticHadwiger.ErrorCover
+replaying AsymptoticHadwiger.ErrorConcentration
 replaying AsymptoticHadwiger.SearchOrder
 replaying AsymptoticHadwiger.LocalTests
 replaying AsymptoticHadwiger.Deactivate
@@ -665,6 +693,7 @@ replaying AsymptoticHadwiger.MissNew
 replaying AsymptoticHadwiger.ForcePartial
 replaying AsymptoticHadwiger.NoTwinCandidates
 replaying AsymptoticHadwiger.CoinTrim
+replaying AsymptoticHadwiger.ErrorWeighted
 replaying AsymptoticHadwiger.SubstituteClass
 replaying AsymptoticHadwiger.ChooseEnd
 replaying AsymptoticHadwiger.LightProfiles
@@ -672,13 +701,16 @@ replaying AsymptoticHadwiger.SelectCandidate
 replaying AsymptoticHadwiger.PartialProfiles
 replaying AsymptoticHadwiger.CellWithin
 replaying AsymptoticHadwiger.LocalClusters
+replaying AsymptoticHadwiger.ErrorCells
 replaying AsymptoticHadwiger.BipartiteExcess
 replaying AsymptoticHadwiger.CellWeights
+replaying AsymptoticHadwiger.ExplicitError
 replaying AsymptoticHadwiger.PromotionSystem
 replaying AsymptoticHadwiger.ChooseFreeEnd
 replaying AsymptoticHadwiger.DualBox
 replaying AsymptoticHadwiger.SubstituteGains
 replaying AsymptoticHadwiger.ActualGrowth
+replaying AsymptoticHadwiger.ErrorRoundEstimates
 replaying AsymptoticHadwiger.TwinRows
 replaying AsymptoticHadwiger.PartialEndPair
 replaying AsymptoticHadwiger.RemainingLabels
@@ -721,6 +753,7 @@ replaying AsymptoticHadwiger.Influence
 replaying AsymptoticHadwiger.SelectSecond
 replaying AsymptoticHadwiger.SupplyMates
 replaying AsymptoticHadwiger.OrdinaryVertices
+replaying AsymptoticHadwiger.ErrorMixing
 replaying AsymptoticHadwiger.MovedConfiguration
 replaying AsymptoticHadwiger.ReturnSet
 replaying AsymptoticHadwiger.Leaves

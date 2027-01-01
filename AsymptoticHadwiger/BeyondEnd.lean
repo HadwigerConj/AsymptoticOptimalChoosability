@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.ShortReachedList
 import AsymptoticHadwiger.FewPieces
 namespace AHC.State.Sample
@@ -26,8 +27,8 @@ theorem FirstPath.capacity (path : FirstPath d p.q y L P f n (rounded p d) (1+δ
 set_option maxRecDepth 4096 in
 /-- Starting with the end from Lemma 13, the retained families and a
 bound on their demand, apply Lemma 14 and the ordering argument. -/
-theorem beyond_end (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem beyond_end_of_rates (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
@@ -43,9 +44,9 @@ theorem beyond_end (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
     (∀ R ∈ pieces, z^945 ≤ (hood d.G R (f n)).card → ∀ v ∈ R, ¬L i v) →
     BeyondEnd p d z δ L C P A W J ⌈6/δ⌉₊ f n pieces := by
   have hδ : δ ≤ 0.01 := by linarith only [hs]
-  filter_upwards [scale_large 3000,scale_large (2^(⌈6/δ⌉₊+3+2*⌈7/δ^2⌉₊)),
-    Boundary.separator δ hd hδ he,order_tests hd hs,eventual_supply hd hs he,
-    insertion_margin he] with t big size sep tests supply margin
+  filter_upwards [rates₀.big,rates₀.before,
+    Boundary.separator_of_rates δ hd hδ he rates₀,order_tests_of_rates hd hs rates₀,eventual_supply_of_rates hd hs he rates₀,
+    insertion_margin_of_rates he rates₀] with t big size sep tests supply margin
   intro ht p z F U d e ub high L C P A Y W H M N pieces J f n i l mn mates m bound pre miss pr no
   obtain ⟨nr,rho,rank,un,_⟩ := scale_budget hd hδ ht big ub
   have space : SamplingSpace p U z := ⟨big,nr,rho,rank,un⟩
@@ -66,6 +67,24 @@ theorem beyond_end (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
     (fun j a c => margin.trans (ins j a c)) pre miss pr len.le _ few
   rintro T m ⟨v,h,t⟩
   exact no T (mem_filter.mp m).1 (mem_filter.mp m).2.1 v h t
+
+theorem beyond_end (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∀ {L : ℕ → ℕ → Prop} {C P A Y W H M N : Names} {pieces : Finset Names}
+      {J : Set ℕ} {f : ℕ → ℕ} {n i : ℕ},
+    LightSetup p d (z^120) δ L C P J ⌈6/δ⌉₊ f n →
+    MinimumOrder d p.q (z^120) L C P → MateSupply p d L C z →
+    EndPartition p d z L C P A Y W H M pieces f n →
+    ((profile d L (f n)).card:ℝ) + Y.card / p.L ≤ t + ε*t/8 →
+    PreparedEnd d p.q (z^120) L C P N (f n) pieces ⌈7/δ^2⌉₊ →
+    i ∈ misses d P → PrivateAt L P (f n) i →
+    (∀ R ∈ pieces, z^945 ≤ (hood d.G R (f n)).card → ∀ v ∈ R, ¬L i v) →
+    BeyondEnd p d z δ L C P A W J ⌈6/δ⌉₊ f n pieces :=
+  beyond_end_of_rates hd hs he (WeightRates.fixed hd he)
 
 end
 end AHC.State.Sample

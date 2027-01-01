@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.RouteSecond
 import AsymptoticHadwiger.MissEnd
 namespace AHC.State.Sample
@@ -42,8 +43,8 @@ open Filter
 /-- Lemma 16. The weights need not be normalised at the last vertex.
 The hypotheses in LightSetup record the profile and minimum path
 properties of the domain from Sections 4 and 6. -/
-theorem route (hd : 0 < δ) (hs : δ ≤ 0.01) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem route_of_rates (hd : 0 < δ) (hs : δ ≤ 0.01) {ε : ℝ} {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let y := (t:ℝ)^(0.12:ℝ)
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
@@ -54,7 +55,7 @@ theorem route (hd : 0 < δ) (hs : δ ≤ 0.01) :
     (∃ a ∈ insert i J, PrivateAt L P (f n) a ∧ ∀ u ∈ insert v W, ¬L a u) ∧
     (∃ a, PrivateAt L P (f n) a ∧ ¬L a x ∧ ¬L a v) ∧
     (∃ a, PrivateAt L P (f n) a ∧ ¬L a x ∧ ∀ u ∈ W, ¬L a u) := by
-  filter_upwards [scale_large 3000,eventual_room δ hd hs] with t big room
+  filter_upwards [rates₀.big,rates₀.room hd hs] with t big room
   intro ht p y F U d vld small L C P W J f n x v i j l s
   obtain ⟨_,_,_,_,_,sz⟩ := scale_budget hd hs ht big small
   have ey : y = scale t^120 := by unfold y; rw [scale_pow ht]; norm_num
@@ -80,5 +81,19 @@ theorem route (hd : 0 < δ) (hs : δ ≤ 0.01) :
   have two := s.route_second path test vld rm l.rules l.pat l.small mn g one
   exact ⟨one,two,path.route_third l.pat base s.smaller g s.out s.attach s.inc s.con
     s.vw s.av s.dis s.off s.rep s.start s.seen s.avoid one two⟩
+
+theorem route (hd : 0 < δ) (hs : δ ≤ 0.01) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let y := (t:ℝ)^(0.12:ℝ)
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) →
+    ∀ {L : ℕ → ℕ → Prop} {C P W : Names} {J : Set ℕ} {f : ℕ → ℕ} {n x v i j : ℕ},
+    LightSetup p d y δ L C P J ⌈6/δ⌉₊ f n →
+    RouteData p d y L C P W J f n x v i j →
+    (∃ a ∈ insert i J, PrivateAt L P (f n) a ∧ ∀ u ∈ insert v W, ¬L a u) ∧
+    (∃ a, PrivateAt L P (f n) a ∧ ¬L a x ∧ ¬L a v) ∧
+    (∃ a, PrivateAt L P (f n) a ∧ ¬L a x ∧ ∀ u ∈ W, ¬L a u) :=
+  route_of_rates hd hs (WeightRates.fixed hd (show (0:ℝ) < 1 by norm_num))
 end
 end AHC.State.Sample

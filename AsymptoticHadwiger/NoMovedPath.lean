@@ -1,3 +1,4 @@
+import AsymptoticHadwiger.WeightRates
 import AsymptoticHadwiger.SelectSecond
 namespace AHC.State.Sample
 open Finset AHC.Path
@@ -18,8 +19,8 @@ open Filter
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 800000 in
 /-- Lemmas 21 and 22 and insertion at the moved endpoint. -/
-theorem no_movable (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
-    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+theorem no_movable_of_rates (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) {𝓕 : Filter ℕ} (rates₀ : WeightRates δ ε 𝓕) :
+    ∀ᶠ t : ℕ in 𝓕, ∀ ht : 1 < (t:ℝ),
     let p := paperParams δ hd t ht
     let z := scale t
     ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
@@ -28,9 +29,9 @@ theorem no_movable (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
       (c : ReturnCopy p d z δ L C J G cost) {w : ℕ} {loss B : Names} {pieces : Finset Names},
     c.Partition w loss pieces → c.movable B w (t+ε*t/8) → False := by
   have hδ : δ ≤ 0.01 := by linarith only [hs]
-  filter_upwards [ready hd hs,miss_new hd hδ,few_new hd hδ he,
-    eventual_supply hd hs he,insertion_margin he,scale_large (2^⌈6/δ⌉₊),
-    scale_large (3^⌈19/δ^2⌉₊ * 2)] with t rd miss few supply margin small many
+  filter_upwards [ready_of_rates hd hs rates₀,miss_new_of_rates hd hδ rates₀,few_new_of_rates hd hδ he rates₀,
+    eventual_supply_of_rates hd hs he rates₀,insertion_margin_of_rates he rates₀,rates₀.pattern,
+    rates₀.second] with t rd miss few supply margin small many
   intro ht p z F U d ext sz high L C J G cost c w loss B pieces part mov
   have r := rd ht ext sz c
   obtain ⟨v,m,sel⟩ := select hd hs ht many c r part mov
@@ -60,6 +61,17 @@ theorem no_movable (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
   exact (supply ht ext high s.setup.rules a.1.1.inside c.family_sub price).available
     space e sample ((pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2)
       (c.capacity v w).2).trans small) part.small number margin
+
+theorem no_movable (hd : 0 < δ) (hs : δ ≤ 1/100) (he : 0 < ε) :
+    ∀ᶠ t : ℕ in atTop, ∀ ht : 1 < (t:ℝ),
+    let p := paperParams δ hd t ht
+    let z := scale t
+    ∀ {F : SimpleGraph ℕ} {U : Names} {d : Data}, Extremal p F U d →
+    (U.card:ℝ) ≤ 2*(t:ℝ)^(1+δ^2/100) → (1+ε/2)*t < value p d →
+    ∀ {L : ℕ → ℕ → Prop} {C : Names} {J : Set ℕ} {G cost : ℝ}
+      (c : ReturnCopy p d z δ L C J G cost) {w : ℕ} {loss B : Names} {pieces : Finset Names},
+    c.Partition w loss pieces → c.movable B w (t+ε*t/8) → False :=
+  no_movable_of_rates hd hs he (WeightRates.fixed hd he)
 
 end ReturnCopy
 end
